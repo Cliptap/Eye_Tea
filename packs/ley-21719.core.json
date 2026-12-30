@@ -1,0 +1,1018 @@
+{
+    "pack_id":  "cl-ley-21719",
+    "version":  "2.0.0",
+    "jurisdiction":  "Chile",
+    "enforcement_date":  "2026-12-01",
+    "laws":  {
+                 "L19628":  {
+                                "name":  "Ley 19.628 (reformada por Ley 21.719)",
+                                "short":  "Ley 21.719",
+                                "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                "source_type":  "statute"
+                            },
+                 "L20584":  {
+                                "name":  "Ley 20.584 (derechos y deberes del paciente)",
+                                "short":  "Ley 20.584",
+                                "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1039348",
+                                "source_type":  "statute"
+                            },
+                 "L21668":  {
+                                "name":  "Ley 21.668 (interoperabilidad de fichas clínicas)",
+                                "short":  "Ley 21.668",
+                                "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1203827",
+                                "source_type":  "statute"
+                            },
+                 "L19496":  {
+                                "name":  "Ley 19.496 (protección de los derechos de los consumidores)",
+                                "short":  "Ley 19.496",
+                                "url":  "https://www.bcn.cl/leychile/Navegar?idNorma=61438\u0026idParte=9478681",
+                                "source_type":  "statute"
+                            },
+                 "DL825":  {
+                               "name":  "Decreto Ley 825 (Ley sobre Impuesto a las Ventas y Servicios)",
+                               "short":  "DL 825",
+                               "url":  "https://www.leychile.cl/Consulta/obtxml?opt=7\u0026idNorma=6369",
+                               "source_type":  "statute"
+                           },
+                 "DL830":  {
+                               "name":  "Decreto Ley 830 (Código Tributario)",
+                               "short":  "Código Tributario",
+                               "url":  "https://www.leychile.cl/Consulta/obtxml?opt=7\u0026idNorma=6374",
+                               "source_type":  "statute"
+                           },
+                 "TBK_AFILIACION":  {
+                                        "name":  "Contrato de afiliación de establecimientos comerciales Transbank",
+                                        "short":  "Contrato Transbank",
+                                        "url":  "https://ayuda.transbank.cl/documents/433363/0/CONTRATO+AFILIACION+TBK+ENERO.21+vf.pdf/9bf12d1c-158d-2924-4a29-32517471b116?t=1646167687259",
+                                        "source_type":  "contract"
+                                    }
+             },
+    "sanctions":  {
+                      "terminology":  "Infracciones leves, graves y gravísimas (legal terms).",
+                      "legal_review":  "validated",
+                      "note":  "Amounts and the conditional 2%/4% cap self-validated against Ley 19.628 Arts. 34-36 as reformed by Ley 21.719 (BCN, 2026-10-28).",
+                      "leve":  "Amonestación escrita o multa de hasta 5.000 UTM",
+                      "grave":  "Multa de hasta 10.000 UTM",
+                      "gravisima":  "Multa de hasta 20.000 UTM (Art. 35 let. c)); hasta el 2% (grave) o 4% (gravísima) de los ingresos anuales solo para empresas que no son de menor tamaño y reinciden (Art. 35 inciso final, Art. 36)"
+                  },
+    "data_categories":  {
+                            "SENSITIVE_HEALTH":  {
+                                                     "description":  "Datos relativos a la salud física o psíquica, diagnósticos (CIE-10/11), anamnesis, tratamientos, prescripciones o condición médica del paciente.",
+                                                     "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. g) y Art. 16° bis (en armonía con Ley 20.584 Art. 12 inc. 3°)",
+                                                     "fields":  [
+                                                                    "diagnosis",
+                                                                    "diagnostico",
+                                                                    "clinical_notes",
+                                                                    "medical_record",
+                                                                    "historia_clinica",
+                                                                    "treatment",
+                                                                    "receta",
+                                                                    "anamnesis",
+                                                                    "exam_result",
+                                                                    "health_status",
+                                                                    "alergias",
+                                                                    "evolucion_clinica"
+                                                                ]
+                                                 },
+                            "SENSITIVE_BIOMETRIC":  {
+                                                        "description":  "Datos relativos a rasgos físicos, fisiológicos o conductuales que permiten autenticación unívoca (huellas, patrones faciales). Prohibición de imágenes en bruto.",
+                                                        "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. g) y Art. 16° ter",
+                                                        "fields":  [
+                                                                       "biometria",
+                                                                       "huella",
+                                                                       "fingerprint",
+                                                                       "face_embedding",
+                                                                       "iris",
+                                                                       "vector_facial"
+                                                                   ],
+                                                        "requirement_note":  "Raw-image ban / HMAC and immutable audit trail are project security policy, not literal legal requirements."
+                                                    },
+                            "IDENTIFIER_RUT":  {
+                                                   "description":  "Rol Único Tributario o Nacional (RUT/RUN), identificador civil directo de personas naturales en la República de Chile.",
+                                                   "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. f) (identificadores, incluido el número de cédula de identidad), Art. 3° let. f) y h) (principios de seguridad y confidencialidad) y Art. 14° bis (deber de secreto)",
+                                                   "fields":  [
+                                                                  "identifier",
+                                                                  "rut",
+                                                                  "run",
+                                                                  "dni",
+                                                                  "national_id"
+                                                              ]
+                                               },
+                            "PERSONAL_CONTACT":  {
+                                                     "description":  "Datos personales de contacto y localización.",
+                                                     "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 3° let. c) y Art. 14° quáter (Principio de Minimización y Privacidad por Defecto)",
+                                                     "fields":  [
+                                                                    "telecom",
+                                                                    "email",
+                                                                    "phone",
+                                                                    "address",
+                                                                    "telefono",
+                                                                    "direccion_residencia"
+                                                                ]
+                                                 },
+                            "SECURITY_METADATA":  {
+                                                      "description":  "Metadatos de trazabilidad, pistas de auditoría forense inmutable y firmas HMAC para acreditación ante la APDP.",
+                                                      "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 14° quinquies y Art. 14° sexies",
+                                                      "fields":  [
+                                                                     "audit_trail",
+                                                                     "access_log",
+                                                                     "hmac_signature",
+                                                                     "operator_id",
+                                                                     "session_token"
+                                                                 ],
+                                                      "requirement_note":  "Raw-image ban / HMAC and immutable audit trail are project security policy, not literal legal requirements."
+                                                  },
+                            "SENSITIVE_ETHNIC_RACIAL_ORIGIN":  {
+                                                                   "description":  "Datos que revelan el origen étnico o racial.",
+                                                                   "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. g)",
+                                                                   "fields":  [
+                                                                                  "ethnicity",
+                                                                                  "ethnic_origin",
+                                                                                  "racial_origin",
+                                                                                  "origen_etnico",
+                                                                                  "origen_racial",
+                                                                                  "pueblo_originario"
+                                                                              ]
+                                                               },
+                            "SENSITIVE_POLITICAL_UNION_AFFILIATION":  {
+                                                                          "description":  "Datos que revelan la afiliación política, sindical o gremial.",
+                                                                          "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. g)",
+                                                                          "fields":  [
+                                                                                         "political_affiliation",
+                                                                                         "afiliacion_politica",
+                                                                                         "partido_politico",
+                                                                                         "union_membership",
+                                                                                         "afiliacion_sindical",
+                                                                                         "afiliacion_gremial"
+                                                                                     ]
+                                                                      },
+                            "SENSITIVE_BELIEFS":  {
+                                                      "description":  "Datos que revelan convicciones ideológicas o filosóficas o creencias religiosas.",
+                                                      "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. g)",
+                                                      "fields":  [
+                                                                     "religion",
+                                                                     "religious_belief",
+                                                                     "creencia_religiosa",
+                                                                     "philosophical_belief",
+                                                                     "conviccion_ideologica"
+                                                                 ]
+                                                  },
+                            "SENSITIVE_SOCIOECONOMIC":  {
+                                                            "description":  "Datos que revelan la situación socioeconómica (ingresos, nivel socioeconómico, puntajes de crédito).",
+                                                            "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. g)",
+                                                            "fields":  [
+                                                                           "socioeconomic_status",
+                                                                           "nivel_socioeconomico",
+                                                                           "situacion_socioeconomica",
+                                                                           "income",
+                                                                           "ingresos_mensuales",
+                                                                           "credit_score",
+                                                                           "puntaje_crediticio"
+                                                                       ]
+                                                        },
+                            "SENSITIVE_SEXUAL_LIFE_ORIENTATION":  {
+                                                                      "description":  "Información relativa a la vida sexual o a la orientación sexual.",
+                                                                      "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. g)",
+                                                                      "fields":  [
+                                                                                     "sexual_orientation",
+                                                                                     "orientacion_sexual",
+                                                                                     "sex_life",
+                                                                                     "vida_sexual"
+                                                                                 ]
+                                                                  },
+                            "SENSITIVE_GENDER_IDENTITY":  {
+                                                              "description":  "Información relativa a la identidad de género.",
+                                                              "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. g)",
+                                                              "fields":  [
+                                                                             "gender_identity",
+                                                                             "identidad_genero",
+                                                                             "identidad_de_genero"
+                                                                         ],
+                                                              "requirement_note":  "A plain \u0027gender\u0027 field is not listed: it often holds administrative sex, not gender identity."
+                                                          },
+                            "SENSITIVE_BIOLOGICAL_PROFILE":  {
+                                                                 "description":  "Datos relativos al perfil biológico humano (datos genéticos, proteómicos o metabólicos).",
+                                                                 "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. g) y Art. 16° bis",
+                                                                 "fields":  [
+                                                                                "genetic",
+                                                                                "genome",
+                                                                                "genomic",
+                                                                                "perfil_biologico",
+                                                                                "proteomic",
+                                                                                "metabolic_profile"
+                                                                            ]
+                                                             },
+                            "CHILDREN_DATA":  {
+                                                  "description":  "Datos personales de niños y niñas (menores de 14 años) y de adolescentes (14 a 17 años).",
+                                                  "legal_basis":  "Ley 19.628 reformada por Ley 21.719 Art. 16° quáter (interés superior y autonomía progresiva; datos sensibles de adolescentes menores de dieciséis años con consentimiento de padres o representantes legales)",
+                                                  "fields":  [
+                                                                 "is_minor",
+                                                                 "es_menor",
+                                                                 "menor_de_edad",
+                                                                 "parental_consent",
+                                                                 "consentimiento_parental"
+                                                             ],
+                                                  "requirement_note":  "Field names only flag explicit minor markers; age must be derived from the date of birth with thresholds 14 and 16, which field-name matching cannot do."
+                                              }
+                        },
+    "controls":  [
+                     {
+                         "id":  "CORE-CHECK-001",
+                         "title":  "Privacidad desde el diseño, minimización y seudonimización o cifrado según el riesgo",
+                         "description":  "El responsable debe aplicar medidas técnicas y organizativas adecuadas desde el diseño y, por defecto, tratar solo los datos personales estrictamente necesarios (Art. 14° quáter). Las medidas de seguridad deben ser adecuadas al riesgo y, en su caso, incluir la seudonimización y el cifrado (Art. 14° quinquies inc. 2° let. a)). Enmascarar o seudonimizar identificadores directos (RUT/RUN), cifrar campos sensibles y no tratar parámetros superfluos concretan ese deber según el riesgo.",
+                         "severity":  "CRITICAL",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 14° quáter",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 14° quáter",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28",
+                                                                  "note":  "Verified for the claim as rewritten: measures \u0027adecuadas desde el diseño\u0027 weighing the state of the art, costs and risks, and by default only the strictly necessary data, considering \u0027su accesibilidad\u0027; the concrete technique is presented as the project\u0027s choice."
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 14° quinquies inc. 2° let. a)",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 14° quinquies inc. 2° let. a)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28",
+                                                                  "note":  "Verified for the claim as rewritten: measures \u0027adecuado al riesgo\u0027 that \u0027en su caso\u0027 include pseudonymisation and encryption; no fixed technique is claimed as law."
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "indicator",
+                                           "category":  "PRIVACY_BY_DESIGN",
+                                           "plugin":  "core",
+                                           "indicators":  [
+                                                              "mask",
+                                                              "redact",
+                                                              "hash",
+                                                              "encrypt",
+                                                              "identifier",
+                                                              "rut"
+                                                          ],
+                                           "implemented":  false,
+                                           "gap_reason":  "Only the legacy stateless auditor heuristic masks identifiers; not a PolicyEngine detector and not counted in the score."
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "apply:mask",
+                                                                 "apply:redact",
+                                                                 "apply:hash",
+                                                                 "apply:encrypt",
+                                                                 "apply:identifier",
+                                                                 "apply:rut"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "code_indicator_present",
+                                          "note":  "Indicators found in the changed code."
+                                      },
+                         "requirement_type":  "risk_based_measure",
+                         "applicability":  {
+                                               "when":  "Code stores or processes direct identifiers or sensitive fields."
+                                           },
+                         "validation_mode":  "static_analysis",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "Pseudonymisation and encryption are listed as possible measures, not invariable mandates.",
+                         "validation_note":  "Art. 14 quáter requires measures from the design stage and, by default, only strictly necessary data; Art. 14 quinquies inc. 2 let. a) lists pseudonymisation and encryption as measures that apply \u0027en su caso\u0027 within security adequate to the risk. The control claims masking, pseudonymisation and encryption as risk-based measures, not as fixed mandates."
+                     },
+                     {
+                         "id":  "CORE-CHECK-002",
+                         "title":  "Deber de secreto y prevención de fugas en logs, consolas y cachés",
+                         "description":  "El responsable está obligado a mantener secreto o confidencialidad acerca de los datos personales (Art. 14° bis); vulnerarlo es infracción grave (Art. 34° ter let. i)) y gravísima cuando se trata de datos sensibles (Art. 34° quáter let. d)). Emitir datos personales identificables hacia logs de depuración (logging, print, sys.stdout, console.log) o cachés sin cifrar los expone; evitarlo es una medida según el riesgo, no una prohibición legal de registrar eventos.",
+                         "severity":  "CRITICAL",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 14° bis",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 14° bis",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28",
+                                                                  "note":  "Verified for the claim as rewritten: secrecy duty (\u0027obligado a mantener secreto o confidencialidad acerca de los datos personales\u0027); no absolute logging ban is claimed."
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 34° ter let. i), Art. 34° quáter let. d)",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 34° ter let. i), Art. 34° quáter let. d)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28",
+                                                                  "note":  "Let. i) classifies breach of secrecy as serious; let. d) of Art. 34 quáter makes it very serious for sensitive data. Let. j) covers security, not secrecy."
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "pattern",
+                                           "category":  "CONFIDENTIALITY_LEAK_PREVENTION",
+                                           "plugin":  "core",
+                                           "patterns":  [
+                                                            "print(",
+                                                            "sys.stdout",
+                                                            "logger.",
+                                                            "logging.",
+                                                            "log.info(",
+                                                            "log.debug("
+                                                        ],
+                                           "implemented":  true,
+                                           "policy_id":  "privacy.cwe_532"
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "review:CONFIDENTIALITY_LEAK_PREVENTION"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "pattern_absent",
+                                          "note":  "Prohibited patterns absent from the changed code."
+                                      },
+                         "requirement_type":  "risk_based_measure",
+                         "applicability":  {
+                                               "when":  "Code emits personal data to logs, consoles or caches."
+                                           },
+                         "validation_mode":  "static_analysis",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "Detect exposure and missing safeguards; stricter internal bans must be labelled internal.",
+                         "validation_note":  "Art. 14 bis imposes secrecy on personal data; Art. 34 ter let. i) and Art. 34 quáter let. d) classify its breach as serious, or very serious for sensitive data. Avoiding personal data in debug sinks implements that duty; the control is labelled risk_based_measure because no text bans logging as such."
+                     },
+                     {
+                         "id":  "CORE-CHECK-003",
+                         "title":  "Derechos del titular (acceso, rectificación, supresión, oposición, portabilidad y bloqueo) y control de acceso",
+                         "description":  "El titular tiene derecho de acceso, rectificación, supresión, oposición, portabilidad y bloqueo de sus datos personales (Art. 4°), y el responsable debe implementar mecanismos y herramientas tecnológicas que permitan ejercerlos en forma expedita, ágil y eficaz (Art. 10°) dentro de los plazos del Art. 11°. Exigir autenticación y autorización antes de acceder a datos personales es una medida según el riesgo coherente con la protección desde el diseño y por defecto (Art. 14° quáter); RBAC, ABAC o JWT son decisiones del proyecto.",
+                         "severity":  "HIGH",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Arts. 4° al 11°",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Arts. 4° al 11° (derechos del titular, incluido bloqueo y procedimiento)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 14° quáter",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 14° quáter",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28",
+                                                                  "note":  "Verified for the claim as rewritten: measures \u0027adecuadas desde el diseño\u0027 weighing the state of the art, costs and risks, and by default only the strictly necessary data, considering \u0027su accesibilidad\u0027; the concrete technique is presented as the project\u0027s choice."
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "indicator",
+                                           "category":  "ARCOP_AND_ACCESS_CONTROL",
+                                           "plugin":  "core",
+                                           "indicators":  [
+                                                              "current_user",
+                                                              "rbac",
+                                                              "role",
+                                                              "scopes",
+                                                              "security",
+                                                              "permission"
+                                                          ],
+                                           "implemented":  false,
+                                           "gap_reason":  "Only access-control indicators (current_user/rbac); T16 covers data-subject rights, not authentication."
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "apply:current_user",
+                                                                 "apply:rbac",
+                                                                 "apply:role",
+                                                                 "apply:scopes",
+                                                                 "apply:security",
+                                                                 "apply:permission"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "code_indicator_present",
+                                          "note":  "Indicators found in the changed code."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "The system handles data subject requests (access, rectification, erasure, opposition, portability, blocking)."
+                                           },
+                         "validation_mode":  "integration_test",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "RBAC/ABAC/JWT are not legal mandates; the rights and deadlines are.",
+                         "validation_note":  "Art. 4 lists access, rectification, erasure, opposition, portability and blocking; Art. 10 requires means to exercise them expeditiously and Art. 11 sets the deadlines. Art. 14 quáter supports access restrictions by design and by default. RBAC, ABAC or JWT are presented as project choices."
+                     },
+                     {
+                         "id":  "CORE-CHECK-004",
+                         "title":  "Decisiones automatizadas: derecho de oposición y garantías de intervención humana",
+                         "description":  "El titular tiene derecho a oponerse y a no ser objeto de decisiones basadas en el tratamiento automatizado de sus datos personales, incluida la elaboración de perfiles, que produzcan efectos jurídicos en él o le afecten significativamente (Art. 8° bis), salvo las excepciones legales (contrato, consentimiento expreso o ley). En todos los casos el responsable debe asegurar el derecho a obtener una explicación, a la intervención humana, a expresar su punto de vista y a solicitar la revisión de la decisión. No todo flujo algorítmico es una decisión con esos efectos; los que lo son deben ofrecer esas garantías.",
+                         "severity":  "HIGH",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 8° bis",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 8° bis",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28",
+                                                                  "note":  "Verified for the claim as rewritten: right to object to automated decisions with legal or significant effects, with exceptions, and in every case the duty to secure explanation, human intervention, the data subject\u0027s point of view and review; no ban on automation is claimed."
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "indicator",
+                                           "category":  "AUTOMATED_DECISION_HUMAN_IN_THE_LOOP",
+                                           "plugin":  "core",
+                                           "indicators":  [
+                                                              "human_review",
+                                                              "physician_review",
+                                                              "pending_review",
+                                                              "automated_gate"
+                                                          ],
+                                           "implemented":  false,
+                                           "gap_reason":  "Human-in-the-loop review is documentary; the legacy auditor has a heuristic only."
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "apply:human_review",
+                                                                 "apply:physician_review",
+                                                                 "apply:pending_review",
+                                                                 "apply:automated_gate"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "code_indicator_present",
+                                          "note":  "Indicators found in the changed code."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "Automated decisions or profiling with legal or significant effects."
+                                           },
+                         "validation_mode":  "manual_assessment",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "Must not block all algorithmic flows; evaluate exceptions and required safeguards.",
+                         "validation_note":  "Art. 8 bis grants the right to object to automated decisions with legal or significant effects, with exceptions, and always requires explanation, human intervention, the data subject\u0027s point of view and review. The control claims those safeguards only for decisions with such effects, not for every algorithm."
+                     },
+                     {
+                         "id":  "CORE-CHECK-005",
+                         "title":  "Licitud del tratamiento y consentimiento",
+                         "description":  "Todo tratamiento requiere una fuente de licitud: el consentimiento del titular (Art. 12°) u otra base del Art. 13° (por ejemplo, una obligación legal, la celebración o ejecución de un contrato con el titular o el interés legítimo del responsable que no afecte los derechos y libertades del titular), y el responsable deberá acreditar la licitud del tratamiento. El consentimiento debe ser libre, informado y específico en cuanto a su finalidad, previo e inequívoco, otorgado mediante una declaración o una clara acción afirmativa (Art. 12°; Art. 2° let. p)). El titular puede revocarlo en cualquier momento utilizando medios similares o equivalentes a los empleados para su otorgamiento, y corresponde al responsable probar que contó con él. Se presume que el consentimiento no ha sido libremente otorgado cuando se recaba en el marco de un contrato o servicio en que no es necesario efectuar esa recolección.",
+                         "severity":  "HIGH",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 12°",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 12°",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 13°",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 13°",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 2° let. p)",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 2° let. p)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "indicator",
+                                           "category":  "LAWFUL_BASIS_AND_CONSENT",
+                                           "plugin":  "core",
+                                           "implemented":  true,
+                                           "policy_id":  "privacy.consent_transparency",
+                                           "indicators":  [
+                                                              "consent",
+                                                              "lawful_basis",
+                                                              "consent_record",
+                                                              "withdrawn_at"
+                                                          ]
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "document:lawful_basis_per_purpose",
+                                                                 "record:consent_with_purpose_and_version",
+                                                                 "provide:withdrawal_path_equivalent_to_grant",
+                                                                 "avoid:bundled_consent"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "document_present",
+                                          "note":  "Register of the lawful basis per purpose and consent records (timestamp, purpose, version, withdrawal)."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "The system processes personal data for any purpose; consent-based purposes need consent records."
+                                           },
+                         "validation_mode":  "static_analysis",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "Which lawful basis fits a purpose (e.g. legitimate-interest balancing) is a case-by-case judgment.",
+                         "validation_note":  "Art. 12 states the consent requirements, revocation by similar or equivalent means, the controller\u0027s burden of proof and the bundling presumption; Art. 13 lists the other lawful bases and requires the controller to prove lawfulness; Art. 2 let. p) defines consent as a free, specific, unequivocal and informed declaration or clear affirmative action. The control claims only these requirements."
+                     },
+                     {
+                         "id":  "CORE-CHECK-006",
+                         "title":  "Atención de los derechos del titular: procedimiento y plazos",
+                         "description":  "El responsable debe atender las solicitudes de acceso, rectificación, supresión, oposición, portabilidad y bloqueo (Art. 4°) mediante mecanismos expeditos, ágiles y eficaces; la rectificación, la supresión y la oposición son siempre gratuitas (Art. 10°). Debe pronunciarse a más tardar dentro de los treinta días corridos siguientes a la fecha de ingreso de la solicitud, plazo que podrá ser prorrogado por una sola vez hasta por treinta días corridos (Art. 11°). La solicitud de bloqueo temporal (Art. 8° ter) se responde dentro de los dos días hábiles siguientes a su recepción y, mientras no se resuelva, el responsable no podrá tratar los datos que forman parte del requerimiento. El responsable debe conservar prueba de la respuesta.",
+                         "severity":  "HIGH",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Arts. 4° al 11°",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Arts. 4° al 11° (derechos del titular, medios de ejercicio y plazos de respuesta)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "indicator",
+                                           "category":  "DATA_SUBJECT_RIGHTS_HANDLING",
+                                           "plugin":  "core",
+                                           "implemented":  true,
+                                           "policy_id":  "privacy.rights_reachability",
+                                           "indicators":  [
+                                                              "access",
+                                                              "rectification",
+                                                              "erasure",
+                                                              "opposition",
+                                                              "portability",
+                                                              "block"
+                                                          ]
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "document:rights_request_procedure",
+                                                                 "track:request_deadlines",
+                                                                 "record:reply_date_and_content"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "procedure_documented",
+                                          "note":  "Documented procedure with request intake date, deadline tracking (30 + 30 calendar days; 2 business days for blocking) and proof of each reply."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "The system holds personal data of data subjects who can exercise their rights."
+                                           },
+                         "validation_mode":  "static_analysis",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "Identity-verification procedure is defined by the Agency and was not located.",
+                         "validation_note":  "Art. 4 lists the rights, Art. 8 ter the blocking right, Art. 10 the means and gratuity, and Art. 11 the 30 calendar days extendable once by 30, the 2 business days for blocking, the processing freeze while blocking is pending and the proof of reply. The control restates these rules without adding deadlines."
+                     },
+                     {
+                         "id":  "CORE-CHECK-007",
+                         "title":  "Deber de información y transparencia (política de tratamiento pública)",
+                         "description":  "El responsable debe facilitar y mantener permanentemente a disposición del público, en su sitio web o en otro medio de información equivalente, al menos: la política de tratamiento con su fecha y versión; su identidad; el canal de contacto para ejercer derechos; las categorías de datos, los destinatarios, las finalidades y la base de legitimidad del tratamiento; la política y las medidas de seguridad; los derechos del titular y el derecho a reclamar ante la Agencia; las transferencias internacionales; el periodo de conservación; la fuente de los datos; el derecho a retirar el consentimiento; y la existencia de decisiones automatizadas, incluida la elaboración de perfiles, con información significativa sobre la lógica aplicada (Art. 14° ter). Las políticas y prácticas deben estar accesibles de manera precisa, clara, inequívoca y gratuita (Art. 3° let. g)).",
+                         "severity":  "MEDIUM",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 14° ter",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 14° ter",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 3° let. g)",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 3° let. g)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "indicator",
+                                           "category":  "TRANSPARENCY_DUTY_OF_INFORMATION",
+                                           "plugin":  "core",
+                                           "implemented":  true,
+                                           "policy_id":  "privacy.consent_transparency",
+                                           "indicators":  [
+                                                              "privacy_policy",
+                                                              "policy_version",
+                                                              "contact_channel",
+                                                              "notice"
+                                                          ]
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "publish:privacy_policy_with_version",
+                                                                 "expose:rights_contact_channel"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "document_present",
+                                          "note":  "Published privacy policy with date and version covering the items of Art. 14 ter let. a) to l)."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "The system collects personal data from the public (web or app)."
+                                           },
+                         "validation_mode":  "static_analysis",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "Differentiated minimum standards may be set by the Agency (Art. 14 septies); none was located.",
+                         "validation_note":  "Art. 14 ter lists the minimum information items a) to l) that must be permanently available to the public and Art. 3 let. g) requires precise, clear, unequivocal and free access. The control lists only those items."
+                     },
+                     {
+                         "id":  "CORE-CHECK-008",
+                         "title":  "Registro y comunicación de vulneraciones de seguridad",
+                         "description":  "El responsable debe reportar a la Agencia, por los medios más expeditos posibles y sin dilaciones indebidas, las vulneraciones de seguridad que causen la destrucción, filtración, pérdida o alteración accidental o ilícita de los datos, o el acceso no autorizado, cuando exista un riesgo razonable para los derechos y libertades de los titulares (Art. 14° sexies). Debe registrar estas comunicaciones, describiendo la naturaleza de las vulneraciones, sus efectos, las categorías de datos, el número aproximado de titulares afectados y las medidas adoptadas. Cuando la vulneración afecte datos personales sensibles, datos de niños y niñas menores de catorce años o datos relativos a obligaciones de carácter económico, financiero, bancario o comercial, también debe comunicarse a los titulares. La ley no fija un plazo en horas. Omitir en forma deliberada la comunicación de las vulneraciones es infracción gravísima (Art. 34° quáter let. f)).",
+                         "severity":  "HIGH",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 14° sexies",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 14° sexies",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 34° quáter let. f)",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 34° quáter let. f)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "manual",
+                                           "category":  "SECURITY_INCIDENT_REGISTER_AND_NOTIFICATION",
+                                           "plugin":  "core",
+                                           "implemented":  false,
+                                           "gap_reason":  "Incident register and breach notification are documentary evidence only."
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "record:security_incident_register",
+                                                                 "document:breach_notification_procedure"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "procedure_documented",
+                                          "note":  "Incident register (nature, effects, data categories, approximate number of data subjects, measures) and a documented Agency and data-subject notification procedure."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "The system stores or processes personal data."
+                                           },
+                         "validation_mode":  "document_review",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "The cross-reference of Art. 34 ter let. k) to Art. 14 quinquies is not used here.",
+                         "validation_note":  "Art. 14 sexies requires reporting \u0027sin dilaciones indebidas\u0027 with no fixed hour count, recording the communications with the listed content, and notifying data subjects for sensitive data, children under fourteen and economic, financial, banking or commercial data; Art. 34 quáter let. f) makes deliberate omission very serious. No foreign 72-hour rule is imported."
+                     },
+                     {
+                         "id":  "CORE-CHECK-009",
+                         "title":  "Evaluación de impacto en protección de datos",
+                         "description":  "Cuando un tratamiento pueda producir un alto riesgo para los derechos de los titulares, el responsable debe realizar una evaluación de impacto en protección de datos previo al inicio de las operaciones del tratamiento (Art. 15° ter). Siempre se requiere en casos de evaluación sistemática y exhaustiva de aspectos personales basada en tratamiento o decisiones automatizadas, como la elaboración de perfiles, que produzcan efectos jurídicos significativos; tratamiento masivo de datos o a gran escala; observación o monitoreo sistemático de una zona de acceso público; y tratamiento de datos sensibles en las hipótesis de excepción del consentimiento. Incumplir esta obligación es infracción gravísima (Art. 34° quáter let. k)).",
+                         "severity":  "HIGH",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 15° ter",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 15° ter",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 34° quáter let. k)",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 34° quáter let. k)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "manual",
+                                           "category":  "DATA_PROTECTION_IMPACT_ASSESSMENT",
+                                           "plugin":  "core",
+                                           "implemented":  false,
+                                           "gap_reason":  "Impact assessment (EIPD) is documentary evidence only."
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "document:impact_assessment_before_processing"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "document_present",
+                                          "note":  "Impact assessment dated before the processing started."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "Processing that may produce a high risk, and always the four cases listed in Art. 15 ter."
+                                           },
+                         "validation_mode":  "document_review",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "The Agency\u0027s orientative list and minimum guidelines were not located.",
+                         "validation_note":  "Art. 15 ter requires the assessment before processing when high risk is likely and always for profiling with significant legal effects, large-scale processing, systematic monitoring of public areas and sensitive data under consent exceptions; Art. 34 quáter let. k) makes its breach very serious."
+                     },
+                     {
+                         "id":  "CORE-CHECK-010",
+                         "title":  "Encargados del tratamiento y cesión de datos",
+                         "description":  "El encargado trata los datos conforme al encargo y a las instrucciones que le imparta el responsable (Art. 15° bis). El contrato debe establecer el objeto del encargo, su duración, la finalidad del tratamiento, el tipo de datos personales tratados, las categorías de titulares y los derechos y obligaciones de las partes. El encargado no puede delegar el encargo salvo que conste una autorización específica y por escrito del responsable, debe cumplir los Arts. 14° bis y 14° quinquies y reportar al responsable las vulneraciones de seguridad; al terminar el servicio, los datos deben ser suprimidos o devueltos al responsable. La cesión de datos a otro responsable requiere consentimiento u otra base del Art. 15° y debe constar por escrito o por un medio electrónico idóneo, identificando a las partes, los datos y las finalidades.",
+                         "severity":  "HIGH",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 15° bis",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 15° bis",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 15°",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 15°",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "indicator",
+                                           "category":  "PROCESSORS_AND_DATA_SHARING",
+                                           "plugin":  "core",
+                                           "implemented":  true,
+                                           "policy_id":  "privacy.third_party_transfers",
+                                           "indicators":  [
+                                                              "processor",
+                                                              "dpa",
+                                                              "subprocessor",
+                                                              "third_party"
+                                                          ]
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "document:processor_contract_clauses",
+                                                                 "document:subprocessor_authorisation",
+                                                                 "record:data_cession"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "document_present",
+                                          "note":  "Processor contracts with the Art. 15 bis clauses, written sub-processing authorisations and cession records."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "A third party receives personal data from the controller (processor or assignee)."
+                                           },
+                         "validation_mode":  "static_analysis",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "The Agency\u0027s model processor contracts were not located.",
+                         "validation_note":  "Art. 15 bis lists the contract content, the written authorisation for sub-processing, the duty to comply with Arts. 14 bis and 14 quinquies, breach reporting to the controller and deletion or return at the end; Art. 15 regulates cession with its lawful bases and written form. The control restates only these duties."
+                     },
+                     {
+                         "id":  "CORE-CHECK-011",
+                         "title":  "Transferencias internacionales de datos",
+                         "description":  "Una transferencia internacional es lícita cuando el país de destino ofrece un nivel adecuado de protección o cuando está amparada en cláusulas contractuales, normas corporativas vinculantes u otros instrumentos jurídicos, o en un modelo de cumplimiento certificado (Art. 27°). Sin adecuación ni garantías solo procede una transferencia específica y que no sea habitual bajo las excepciones legales, por ejemplo con el consentimiento expreso del titular o cuando es necesaria para celebrar o ejecutar un contrato con él. La Agencia publica el listado de países adecuados y modelos tipo de cláusulas contractuales, y corresponde al responsable acreditar que la transferencia se practicó conforme a la ley (Art. 28°). Las transferencias internacionales deben informarse al público (Art. 14° ter let. h)).",
+                         "severity":  "HIGH",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 27°",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 27°",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 28°",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 28°",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 14° ter let. h)",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 14° ter let. h)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "indicator",
+                                           "category":  "INTERNATIONAL_TRANSFERS",
+                                           "plugin":  "core",
+                                           "implemented":  true,
+                                           "policy_id":  "privacy.third_party_transfers",
+                                           "indicators":  [
+                                                              "transfer_basis",
+                                                              "adequacy",
+                                                              "international_transfer",
+                                                              "region"
+                                                          ]
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "document:transfer_register",
+                                                                 "document:transfer_safeguard"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "document_present",
+                                          "note":  "Transfer register with destination country and the adequacy decision or contractual instrument relied on."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "Personal data are sent to or hosted in another country (cloud, SaaS, payment or analytics providers)."
+                                           },
+                         "validation_mode":  "static_analysis",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "The Agency\u0027s list of adequate countries was not located; Art. 29 is not cited because its text was not extracted.",
+                         "validation_note":  "Art. 27 states the adequacy and safeguard routes and the exceptions for specific, non-habitual transfers (e.g. express consent, contract); Art. 28 assigns the list of adequate countries and model clauses to the Agency and the burden of proof to the controller; Art. 14 ter let. h) requires public disclosure."
+                     },
+                     {
+                         "id":  "CORE-CHECK-012",
+                         "title":  "Datos personales de niños, niñas y adolescentes",
+                         "description":  "El tratamiento de datos de niños, niñas y adolescentes sólo puede realizarse atendiendo al interés superior de éstos y al respeto de su autonomía progresiva (Art. 16° quáter). Se consideran niños o niñas a los menores de catorce años, y adolescentes a los mayores de catorce y menores de dieciocho años. Los datos de niños y niñas requieren el consentimiento de sus padres o representantes legales; los adolescentes siguen las reglas generales, salvo que los datos personales sensibles de los adolescentes menores de dieciséis años sólo se podrán tratar con el consentimiento otorgado por sus padres o representantes legales.",
+                         "severity":  "HIGH",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 16° quáter",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 16° quáter",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "indicator",
+                                           "category":  "CHILDREN_AND_ADOLESCENTS",
+                                           "plugin":  "core",
+                                           "implemented":  true,
+                                           "policy_id":  "privacy.minors_and_sensitive",
+                                           "indicators":  [
+                                                              "birth_date",
+                                                              "age_gate",
+                                                              "guardian",
+                                                              "parental_consent"
+                                                          ]
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "gate:age_thresholds_14_and_16",
+                                                                 "record:parental_consent",
+                                                                 "document:best_interest_analysis"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "procedure_documented",
+                                          "note":  "Age gating with thresholds 14 and 16, parental consent procedure and best-interest analysis."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "The system may process data of persons under eighteen."
+                                           },
+                         "validation_mode":  "static_analysis",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "Exceptions to parental consent provided by law, if any, must be checked per case.",
+                         "validation_note":  "Art. 16 quáter sets the best interest and progressive autonomy principle, the thresholds (under fourteen, fourteen to seventeen), parental consent for children and for sensitive data of adolescents under sixteen. The parental-consent rule for children was taken from the source map summary; the other statements are verbatim."
+                     },
+                     {
+                         "id":  "CORE-CHECK-013",
+                         "title":  "Conservación, supresión y limitación de la finalidad",
+                         "description":  "Los datos deben recolectarse con fines específicos, explícitos y lícitos, y su tratamiento debe limitarse al cumplimiento de esos fines (Art. 3° let. b)). Pueden conservarse sólo por el período de tiempo que sea necesario para cumplir con los fines del tratamiento, luego de lo cual deben ser suprimidos o anonimizados, sin perjuicio de las excepciones que establezca la ley; un período mayor requiere autorización legal o consentimiento del titular (Art. 3° let. c)). Los datos obtenidos para la ejecución de medidas precontractuales deben suprimirse o anonimizarse (Art. 14° let. d)). La supresión no procede cuando el tratamiento es necesario para cumplir una obligación legal o ejecutar un contrato suscrito con el titular (Art. 7° inc. 2° N° ii).",
+                         "severity":  "MEDIUM",
+                         "sources":  [
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 3° let. b)",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 3° let. b)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 3° let. c)",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 3° let. c)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 14° let. d)",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 14° let. d)",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         },
+                                         {
+                                             "law":  "L19628",
+                                             "article":  "Art. 7° inc. 2° N° ii",
+                                             "citation":  "Ley 19.628 reformada por Ley 21.719 Art. 7° inc. 2° N° ii",
+                                             "source_check":  {
+                                                                  "status":  "verified",
+                                                                  "url":  "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+                                                                  "retrieved":  "2026-10-28"
+                                                              }
+                                         }
+                                     ],
+                         "detection":  {
+                                           "type":  "indicator",
+                                           "category":  "RETENTION_AND_PURPOSE_LIMITATION",
+                                           "plugin":  "core",
+                                           "implemented":  true,
+                                           "policy_id":  "privacy.retention_minimization",
+                                           "indicators":  [
+                                                              "retention_days",
+                                                              "ttl",
+                                                              "purge",
+                                                              "anonymise"
+                                                          ]
+                                       },
+                         "remediation":  {
+                                             "mitigations":  [
+                                                                 "document:retention_schedule_per_purpose",
+                                                                 "implement:purge_or_anonymisation"
+                                                             ]
+                                         },
+                         "evidence":  {
+                                          "kind":  "document_present",
+                                          "note":  "Retention schedule per purpose with its legal justification, and the purge or anonymisation routine."
+                                      },
+                         "requirement_type":  "legal_obligation",
+                         "applicability":  {
+                                               "when":  "The system stores personal data beyond a single transaction."
+                                           },
+                         "validation_mode":  "static_analysis",
+                         "legal_review":  "validated",
+                         "legal_review_note":  "Retention periods per purpose are the controller\u0027s decision within these limits.",
+                         "validation_note":  "Art. 3 let. b) limits processing to explicit purposes, Art. 3 let. c) limits retention to the time needed and requires deletion or anonymisation, Art. 14 let. d) covers pre-contractual data and Art. 7 inc. 2 N° ii excludes erasure for legal obligations or contract performance. The control quotes these rules only."
+                     }
+                 ],
+    "legal_review":  "validated",
+    "validation_method":  "Self-validation against primary legal texts (BCN LeyChile, Diario Oficial) by the harness authors; not legal advice.",
+    "plugins":  {
+
+                },
+    "classification_note":  "Fork de escritorio: solo controles CORE de la Ley 21.719. Se excluyeron los plugins sectoriales de salud y e-commerce."
+}

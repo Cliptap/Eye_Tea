@@ -1,0 +1,19 @@
+{
+  "version": "2026.12-eol",
+  "description": "Base local curada de versiones mínimas soportadas para imágenes base de contenedores (referencia aproximada a diciembre 2026). Se usa solo para auditar Dockerfiles y docker-compose en modo lectura. Actualiza este pack según el ciclo de vida oficial de cada proyecto.",
+  "images": [
+    { "image": "node", "eolBelow": "22.0.0", "recommendation": "Usa una versión LTS soportada de Node (22 o superior)." },
+    { "image": "python", "eolBelow": "3.11.0", "recommendation": "Usa Python 3.11 o superior con soporte vigente." },
+    { "image": "php", "eolBelow": "8.2.0", "recommendation": "Usa PHP 8.2 o superior con soporte de seguridad." },
+    { "image": "ruby", "eolBelow": "3.3.0", "recommendation": "Usa Ruby 3.3 o superior con soporte vigente." },
+    { "image": "ubuntu", "eolBelow": "22.04", "recommendation": "Usa Ubuntu 22.04 LTS o superior." },
+    { "image": "debian", "eolBelow": "12.0", "recommendation": "Usa Debian 12 (Bookworm) o superior." },
+    { "image": "alpine", "eolBelow": "3.19.0", "recommendation": "Usa Alpine 3.19 o superior." },
+    { "image": "mysql", "eolBelow": "8.4.0", "recommendation": "Usa MySQL 8.4 LTS o superior." },
+    { "image": "postgres", "eolBelow": "15.0", "recommendation": "Usa PostgreSQL 15 o superior." },
+    { "image": "redis", "eolBelow": "7.0.0", "recommendation": "Usa Redis 7 o superior." },
+    { "image": "nginx", "eolBelow": "1.25.0", "recommendation": "Usa Nginx 1.25 o superior." },
+    { "image": "mongo", "eolBelow": "6.0.0", "recommendation": "Usa MongoDB 6.0 o superior." },
+    { "image": "openjdk", "eolBelow": "17.0.0", "recommendation": "Usa OpenJDK 17 LTS o superior." }
+  ]
+}

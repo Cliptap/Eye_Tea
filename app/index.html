@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Compliance Harness Desktop: detector local de posibles infracciones de la Ley 21.719 sobre tu código." />
+    <title>Compliance Harness Desktop</title>
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("chd-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        /* almacenamiento no disponible */
+      }
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #070b16;
+      }
+      html[data-theme="light"],
+      html[data-theme="light"] body {
+        background: #f3f5fa;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

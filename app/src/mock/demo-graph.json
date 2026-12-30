@@ -1,0 +1,304 @@
+{
+  "root": "C:\\Users\\ZAREY\\Documents\\compliance-harness-desktop\\examples\\demo-app",
+  "generatedAt": 1798549838,
+  "durationMs": 58,
+  "totalFiles": 11,
+  "truncated": false,
+  "nodes": [
+    {
+      "id": "backend/app.py",
+      "label": "app.py",
+      "directory": "backend",
+      "language": "Python",
+      "layer": "backend",
+      "lines": 80,
+      "bytes": 2084,
+      "imports": 1,
+      "importedBy": 0,
+      "findings": 11,
+      "maxSeverity": "CRITICAL",
+      "controls": [
+        "CORE-CHECK-002",
+        "CORE-CHECK-003",
+        "CORE-CHECK-006",
+        "CORE-CHECK-010",
+        "CORE-CHECK-013"
+      ],
+      "policies": [
+        "v2.admin_exposure",
+        "v2.api_key",
+        "v2.billing_retention",
+        "v2.cache_pii",
+        "v2.customer_hard_delete",
+        "v2.export_pii",
+        "v2.log_pii",
+        "v2.reset_token",
+        "v2.third_party_pii"
+      ],
+      "flowDepth": 0,
+      "flowControls": [
+        "CORE-CHECK-002",
+        "CORE-CHECK-003",
+        "CORE-CHECK-006",
+        "CORE-CHECK-010",
+        "CORE-CHECK-013"
+      ]
+    },
+    {
+      "id": "backend/clean.py",
+      "label": "clean.py",
+      "directory": "backend",
+      "language": "Python",
+      "layer": "backend",
+      "lines": 12,
+      "bytes": 320,
+      "imports": 0,
+      "importedBy": 0,
+      "findings": 0,
+      "maxSeverity": null,
+      "controls": [],
+      "policies": [],
+      "flowDepth": null,
+      "flowControls": []
+    },
+    {
+      "id": "backend/formatting.py",
+      "label": "formatting.py",
+      "directory": "backend",
+      "language": "Python",
+      "layer": "backend",
+      "lines": 5,
+      "bytes": 144,
+      "imports": 0,
+      "importedBy": 1,
+      "findings": 0,
+      "maxSeverity": null,
+      "controls": [],
+      "policies": [],
+      "flowDepth": 2,
+      "flowControls": [
+        "CORE-CHECK-002",
+        "CORE-CHECK-003",
+        "CORE-CHECK-006",
+        "CORE-CHECK-010",
+        "CORE-CHECK-013"
+      ]
+    },
+    {
+      "id": "backend/helpers.py",
+      "label": "helpers.py",
+      "directory": "backend",
+      "language": "Python",
+      "layer": "backend",
+      "lines": 13,
+      "bytes": 297,
+      "imports": 1,
+      "importedBy": 1,
+      "findings": 0,
+      "maxSeverity": null,
+      "controls": [],
+      "policies": [],
+      "flowDepth": 1,
+      "flowControls": [
+        "CORE-CHECK-002",
+        "CORE-CHECK-003",
+        "CORE-CHECK-006",
+        "CORE-CHECK-010",
+        "CORE-CHECK-013"
+      ]
+    },
+    {
+      "id": "db/migrations/003_cleanup.sql",
+      "label": "003_cleanup.sql",
+      "directory": "db/migrations",
+      "language": "SQL",
+      "layer": "data",
+      "lines": 2,
+      "bytes": 132,
+      "imports": 0,
+      "importedBy": 0,
+      "findings": 1,
+      "maxSeverity": "HIGH",
+      "controls": [
+        "CORE-CHECK-013"
+      ],
+      "policies": [
+        "v2.billing_retention"
+      ],
+      "flowDepth": 0,
+      "flowControls": [
+        "CORE-CHECK-013"
+      ]
+    },
+    {
+      "id": "ruby/app/controllers/admin/users_controller.rb",
+      "label": "users_controller.rb",
+      "directory": "ruby/app/controllers/admin",
+      "language": "Ruby",
+      "layer": "backend",
+      "lines": 7,
+      "bytes": 209,
+      "imports": 0,
+      "importedBy": 0,
+      "findings": 1,
+      "maxSeverity": "HIGH",
+      "controls": [
+        "CORE-CHECK-003"
+      ],
+      "policies": [
+        "v2.admin_exposure"
+      ],
+      "flowDepth": 0,
+      "flowControls": [
+        "CORE-CHECK-003"
+      ]
+    },
+    {
+      "id": "ruby/app/services/audit_logger.rb",
+      "label": "audit_logger.rb",
+      "directory": "ruby/app/services",
+      "language": "Ruby",
+      "layer": "backend",
+      "lines": 10,
+      "bytes": 263,
+      "imports": 0,
+      "importedBy": 0,
+      "findings": 1,
+      "maxSeverity": "CRITICAL",
+      "controls": [
+        "CORE-CHECK-002"
+      ],
+      "policies": [
+        "v2.log_pii"
+      ],
+      "flowDepth": 0,
+      "flowControls": [
+        "CORE-CHECK-002"
+      ]
+    },
+    {
+      "id": "web/src/api.js",
+      "label": "api.js",
+      "directory": "web/src",
+      "language": "JavaScript",
+      "layer": "frontend",
+      "lines": 22,
+      "bytes": 678,
+      "imports": 1,
+      "importedBy": 0,
+      "findings": 3,
+      "maxSeverity": "CRITICAL",
+      "controls": [
+        "CORE-CHECK-002",
+        "CORE-CHECK-003"
+      ],
+      "policies": [
+        "v2.admin_exposure",
+        "v2.log_pii",
+        "v2.reset_token"
+      ],
+      "flowDepth": 0,
+      "flowControls": [
+        "CORE-CHECK-002",
+        "CORE-CHECK-003"
+      ]
+    },
+    {
+      "id": "web/src/components/AgeGate.vue",
+      "label": "AgeGate.vue",
+      "directory": "web/src/components",
+      "language": "JavaScript",
+      "layer": "frontend",
+      "lines": 25,
+      "bytes": 645,
+      "imports": 0,
+      "importedBy": 0,
+      "findings": 0,
+      "maxSeverity": null,
+      "controls": [],
+      "policies": [],
+      "flowDepth": null,
+      "flowControls": []
+    },
+    {
+      "id": "web/src/components/ConsentForm.vue",
+      "label": "ConsentForm.vue",
+      "directory": "web/src/components",
+      "language": "JavaScript",
+      "layer": "frontend",
+      "lines": 22,
+      "bytes": 502,
+      "imports": 0,
+      "importedBy": 0,
+      "findings": 0,
+      "maxSeverity": null,
+      "controls": [],
+      "policies": [],
+      "flowDepth": null,
+      "flowControls": []
+    },
+    {
+      "id": "web/src/utils/users.js",
+      "label": "users.js",
+      "directory": "web/src/utils",
+      "language": "JavaScript",
+      "layer": "frontend",
+      "lines": 14,
+      "bytes": 352,
+      "imports": 0,
+      "importedBy": 1,
+      "findings": 0,
+      "maxSeverity": null,
+      "controls": [],
+      "policies": [],
+      "flowDepth": 1,
+      "flowControls": [
+        "CORE-CHECK-002",
+        "CORE-CHECK-003"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "backend/app.py",
+      "target": "backend/helpers.py",
+      "kind": "import",
+      "flow": true
+    },
+    {
+      "source": "backend/helpers.py",
+      "target": "backend/formatting.py",
+      "kind": "import",
+      "flow": true
+    },
+    {
+      "source": "web/src/api.js",
+      "target": "web/src/utils/users.js",
+      "kind": "import",
+      "flow": true
+    }
+  ],
+  "layers": [
+    {
+      "layer": "frontend",
+      "label": "Frontend",
+      "files": 4,
+      "primaryFiles": 1,
+      "findings": 3
+    },
+    {
+      "layer": "backend",
+      "label": "Backend",
+      "files": 6,
+      "primaryFiles": 3,
+      "findings": 13
+    },
+    {
+      "layer": "data",
+      "label": "Datos",
+      "files": 1,
+      "primaryFiles": 1,
+      "findings": 1
+    }
+  ]
+}

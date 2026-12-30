@@ -1,0 +1,24 @@
+[package]
+name = "compliance-harness-desktop"
+version = "0.14.0"
+edition = "2021"
+description = "Aplicacion de escritorio para Compliance Harness"
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-process = "2"
+tauri-plugin-updater = "2"
+url = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+harness-core = { path = "../../crates/core" }
+harness-native = { path = "../../crates/native" }

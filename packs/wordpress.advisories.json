@@ -1,0 +1,50 @@
+{
+  "version": "2026.12-wp-4",
+  "description": "Base local curada de avisos para plugins y temas de WordPress. Es un conjunto inicial reducido, pensado para ampliarse con .compliance-harness/wordpress-advisories.json (mismo esquema) o actualizando este pack. Contrasta siempre con NVD/OSV/WPScan antes de concluir.",
+  "advisories": [
+    {
+      "id": "CVE-2020-35489",
+      "kind": "plugin",
+      "slug": "contact-form-7",
+      "title": "Carga de archivos sin restricciones en Contact Form 7",
+      "severity": "CRITICAL",
+      "vulnerableBelow": "5.3.2",
+      "remediation": "Actualiza Contact Form 7 a 5.3.2 o superior y revisa los archivos subidos en formularios.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2020-35489",
+      "cwe": "CWE-434"
+    },
+    {
+      "id": "CVE-2020-25213",
+      "kind": "plugin",
+      "slug": "wp-file-manager",
+      "title": "Carga arbitraria de archivos en WP File Manager",
+      "severity": "CRITICAL",
+      "vulnerableBelow": "6.9",
+      "remediation": "Actualiza WP File Manager a 6.9 o superior y revisa el contenido de wp-content/uploads.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2020-25213",
+      "cwe": "CWE-434"
+    },
+    {
+      "id": "CVE-2022-1329",
+      "kind": "plugin",
+      "slug": "elementor",
+      "title": "Carga arbitraria de archivos en Elementor",
+      "severity": "HIGH",
+      "vulnerableBelow": "3.6.3",
+      "remediation": "Actualiza Elementor a 3.6.3 o superior y revisa los archivos subidos por usuarios autenticados.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2022-1329",
+      "cwe": "CWE-434"
+    },
+    {
+      "id": "CVE-2024-25600",
+      "kind": "theme",
+      "slug": "bricks",
+      "title": "Ejecución remota de código en el tema Bricks",
+      "severity": "CRITICAL",
+      "vulnerableBelow": "1.9.6.1",
+      "remediation": "Actualiza el tema Bricks a 1.9.6.1 o superior, revisa indicadores de compromiso y rota credenciales.",
+      "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-25600",
+      "cwe": "CWE-94"
+    }
+  ]
+}

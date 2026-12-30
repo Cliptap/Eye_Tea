@@ -1,0 +1,25 @@
+# Rust
+/target/
+**/target/
+**/*.rs.bk
+
+# Node / Vite
+node_modules/
+**/node_modules/
+app/dist/
+app/.vite/
+
+# Tauri
+app/src-tauri/gen/
+
+# Local data
+*.db
+*.sqlite
+*.sqlite3
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

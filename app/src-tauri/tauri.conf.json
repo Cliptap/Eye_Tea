@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Compliance Harness Desktop",
+  "version": "0.14.0",
+  "identifier": "cl.compliance.harness.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Compliance Harness · Ley 21.719",
+        "width": 1320,
+        "height": 860,
+        "minWidth": 1024,
+        "minHeight": 620,
+        "center": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "devCsp": "default-src 'self' http://127.0.0.1:1420 ws://127.0.0.1:1420; script-src 'self' 'unsafe-eval' http://127.0.0.1:1420; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:1420 ws://127.0.0.1:1420; object-src 'none'; base-uri 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Compliance Harness",
+    "copyright": "Copyright © 2026 Compliance Harness",
+    "category": "DeveloperTool",
+    "shortDescription": "Detector local de posibles infracciones de la Ley 21.719",
+    "longDescription": "Analiza un repositorio local, detecta posibles infracciones de la Ley 21.719 sobre datos personales, entrega evidencia y remediación, y gestiona un checklist por control. Todo local y offline.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png",
+      "icons/icon-256.png"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZDNjlBMkExMkFFQzdDODYKUldTR2ZPd3FvYUpwYkhYL2ZXaVN4Y3VYdW5YQ1A0K1NhbWsxQllRVEVaYjFGSDZFTEptUGZMR3MK",
+      "endpoints": [
+        "https://updates.compliance-harness.invalid/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

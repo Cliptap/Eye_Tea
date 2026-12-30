@@ -1,0 +1,909 @@
+{
+  "root": "C:\\Users\\ZAREY\\Documents\\compliance-harness-desktop\\examples\\demo-app",
+  "pack_id": "cl-ley-21719",
+  "pack_version": "2.0.0",
+  "files_scanned": 11,
+  "findings": [
+    {
+      "id": "FND-0001",
+      "control_id": "CORE-CHECK-002",
+      "policy_id": "v2.log_pii",
+      "severity": "CRITICAL",
+      "outcome": "confirmed_violation",
+      "file": "backend/app.py",
+      "line": 25,
+      "message": "Dato personal identificable enviado a un log, consola o salida de depuración.",
+      "evidence": "logger.info(\"login attempt email=%s\", email)",
+      "remediation": "Quita el dato del log o enmascáralo, hashealo o pseudonimízalo antes de registrar.",
+      "context": [
+        {
+          "line": 23,
+          "text": "def login():",
+          "focus": false
+        },
+        {
+          "line": 24,
+          "text": "    email = request.json[\"email\"]",
+          "focus": false
+        },
+        {
+          "line": 25,
+          "text": "    logger.info(\"login attempt email=%s\", email)",
+          "focus": true
+        },
+        {
+          "line": 26,
+          "text": "    redis.set(f\"session:{request.json.get('sid', 'demo')}\", email, ex=300)",
+          "focus": false
+        },
+        {
+          "line": 27,
+          "text": "    return {\"ok\": True}",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0002",
+      "control_id": "CORE-CHECK-002",
+      "policy_id": "v2.cache_pii",
+      "severity": "CRITICAL",
+      "outcome": "confirmed_violation",
+      "file": "backend/app.py",
+      "line": 26,
+      "message": "Datos personales o credenciales almacenados en caché sin cifrado visible.",
+      "evidence": "redis.set(f\"session:{request.json.get('sid', 'demo')}\", email, ex=300)",
+      "remediation": "Evita guardar datos personales en caché; si es imprescindible, cífalos, aplícales un TTL corto y restringe el acceso.",
+      "context": [
+        {
+          "line": 24,
+          "text": "    email = request.json[\"email\"]",
+          "focus": false
+        },
+        {
+          "line": 25,
+          "text": "    logger.info(\"login attempt email=%s\", email)",
+          "focus": false
+        },
+        {
+          "line": 26,
+          "text": "    redis.set(f\"session:{request.json.get('sid', 'demo')}\", email, ex=300)",
+          "focus": true
+        },
+        {
+          "line": 27,
+          "text": "    return {\"ok\": True}",
+          "focus": false
+        },
+        {
+          "line": 28,
+          "text": "",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0003",
+      "control_id": "CORE-CHECK-002",
+      "policy_id": "v2.log_pii",
+      "severity": "CRITICAL",
+      "outcome": "confirmed_violation",
+      "file": "backend/app.py",
+      "line": 32,
+      "message": "Dato personal identificable enviado a un log, consola o salida de depuración.",
+      "evidence": "logger.debug(f\"notificando a {contacto}\")",
+      "remediation": "Quita el dato del log o enmascáralo, hashealo o pseudonimízalo antes de registrar.",
+      "context": [
+        {
+          "line": 30,
+          "text": "def notify(user):",
+          "focus": false
+        },
+        {
+          "line": 31,
+          "text": "    contacto = user.phone",
+          "focus": false
+        },
+        {
+          "line": 32,
+          "text": "    logger.debug(f\"notificando a {contacto}\")",
+          "focus": true
+        },
+        {
+          "line": 33,
+          "text": "    return None",
+          "focus": false
+        },
+        {
+          "line": 34,
+          "text": "",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0004",
+      "control_id": "CORE-CHECK-003",
+      "policy_id": "v2.admin_exposure",
+      "severity": "HIGH",
+      "outcome": "confirmed_violation",
+      "file": "backend/app.py",
+      "line": 44,
+      "message": "Respuesta de una ruta de administración expone datos personales sin enmascarar.",
+      "evidence": "return jsonify([{\"email\": u.email, \"rut\": u.rut} for u in users])",
+      "remediation": "Devuelve solo los campos necesarios y enmascara RUT, email y teléfono en respuestas de administración.",
+      "context": [
+        {
+          "line": 42,
+          "text": "def admin_users():",
+          "focus": false
+        },
+        {
+          "line": 43,
+          "text": "    users = Customer.query.all()",
+          "focus": false
+        },
+        {
+          "line": 44,
+          "text": "    return jsonify([{\"email\": u.email, \"rut\": u.rut} for u in users])",
+          "focus": true
+        },
+        {
+          "line": 45,
+          "text": "",
+          "focus": false
+        },
+        {
+          "line": 46,
+          "text": "",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0005",
+      "control_id": "CORE-CHECK-002",
+      "policy_id": "v2.reset_token",
+      "severity": "CRITICAL",
+      "outcome": "confirmed_violation",
+      "file": "backend/app.py",
+      "line": 50,
+      "message": "Token de restablecimiento de contraseña expuesto al cliente.",
+      "evidence": "return redirect(f\"/reset?token={token}\")",
+      "remediation": "Envía el token por el canal de recuperación; responde con un mensaje genérico y nunca lo incluyas en la respuesta o URL de redirección.",
+      "context": [
+        {
+          "line": 48,
+          "text": "def forgot_password():",
+          "focus": false
+        },
+        {
+          "line": 49,
+          "text": "    token = secrets.token_hex(16)",
+          "focus": false
+        },
+        {
+          "line": 50,
+          "text": "    return redirect(f\"/reset?token={token}\")",
+          "focus": true
+        },
+        {
+          "line": 51,
+          "text": "",
+          "focus": false
+        },
+        {
+          "line": 52,
+          "text": "",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0006",
+      "control_id": "CORE-CHECK-002",
+      "policy_id": "v2.api_key",
+      "severity": "CRITICAL",
+      "outcome": "confirmed_violation",
+      "file": "backend/app.py",
+      "line": 55,
+      "message": "Secreto o credencial hardcodeada en el código.",
+      "evidence": "api_key = \"***\"",
+      "remediation": "Nunca devuelvas secretos; expón solo un indicador configurado/no configurado o un valor enmascarado. Mueve las claves hardcodeadas a variables de entorno o a un gestor de secretos.",
+      "context": [
+        {
+          "line": 53,
+          "text": "@app.post(\"/api/export-key\")",
+          "focus": false
+        },
+        {
+          "line": 54,
+          "text": "def export_key():",
+          "focus": false
+        },
+        {
+          "line": 55,
+          "text": "    api_key = \"***\"",
+          "focus": true
+        },
+        {
+          "line": 56,
+          "text": "    return jsonify({\"api_key\": api_key})",
+          "focus": false
+        },
+        {
+          "line": 57,
+          "text": "",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0007",
+      "control_id": "CORE-CHECK-002",
+      "policy_id": "v2.api_key",
+      "severity": "CRITICAL",
+      "outcome": "confirmed_violation",
+      "file": "backend/app.py",
+      "line": 56,
+      "message": "Clave API o secreto expuesto en una respuesta, redirección o log.",
+      "evidence": "return jsonify({\"api_key\": api_key})",
+      "remediation": "Nunca devuelvas secretos; expón solo un indicador configurado/no configurado o un valor enmascarado. Mueve las claves hardcodeadas a variables de entorno o a un gestor de secretos.",
+      "context": [
+        {
+          "line": 54,
+          "text": "def export_key():",
+          "focus": false
+        },
+        {
+          "line": 55,
+          "text": "    api_key = \"***\"",
+          "focus": false
+        },
+        {
+          "line": 56,
+          "text": "    return jsonify({\"api_key\": api_key})",
+          "focus": true
+        },
+        {
+          "line": 57,
+          "text": "",
+          "focus": false
+        },
+        {
+          "line": 58,
+          "text": "",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0008",
+      "control_id": "CORE-CHECK-006",
+      "policy_id": "v2.customer_hard_delete",
+      "severity": "HIGH",
+      "outcome": "potential_risk",
+      "file": "backend/app.py",
+      "line": 61,
+      "message": "Posible borrado físico de registros de 'customers' sin guarda de retención verificable (plazo configurado: 730 días).",
+      "evidence": "Customer.query.filter_by(id=customer_id).delete()",
+      "remediation": "Registra la solicitud de supresión y conserva el registro hasta cumplir el plazo de retención; evita el borrado físico.",
+      "context": [
+        {
+          "line": 59,
+          "text": "@app.delete(\"/api/customers/<int:customer_id>\")",
+          "focus": false
+        },
+        {
+          "line": 60,
+          "text": "def erase_customer(customer_id):",
+          "focus": false
+        },
+        {
+          "line": 61,
+          "text": "    Customer.query.filter_by(id=customer_id).delete()",
+          "focus": true
+        },
+        {
+          "line": 62,
+          "text": "    db.session.commit()",
+          "focus": false
+        },
+        {
+          "line": 63,
+          "text": "    return {\"ok\": True}",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0009",
+      "control_id": "CORE-CHECK-013",
+      "policy_id": "v2.billing_retention",
+      "severity": "HIGH",
+      "outcome": "potential_risk",
+      "file": "backend/app.py",
+      "line": 68,
+      "message": "Posible borrado físico de registros de 'orders' sin guarda de retención verificable (plazo configurado: 2190 días).",
+      "evidence": "Order.query.filter(Order.created_at < cutoff).delete()",
+      "remediation": "Compara el corte de borrado con el plazo de retención de facturación (6 años) en lugar de una ventana corta de limpieza.",
+      "context": [
+        {
+          "line": 66,
+          "text": "def cleanup_billing():",
+          "focus": false
+        },
+        {
+          "line": 67,
+          "text": "    cutoff = retention_cutoff(30)",
+          "focus": false
+        },
+        {
+          "line": 68,
+          "text": "    Order.query.filter(Order.created_at < cutoff).delete()",
+          "focus": true
+        },
+        {
+          "line": 69,
+          "text": "    db.session.commit()",
+          "focus": false
+        },
+        {
+          "line": 70,
+          "text": "",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0010",
+      "control_id": "CORE-CHECK-002",
+      "policy_id": "v2.export_pii",
+      "severity": "CRITICAL",
+      "outcome": "confirmed_violation",
+      "file": "backend/app.py",
+      "line": 76,
+      "message": "Datos personales escritos en un archivo o exportación CSV sin minimización visible.",
+      "evidence": "writer.writerow([customer.email, customer.rut])",
+      "remediation": "Minimiza los campos exportados, cifra el archivo o restringe su acceso y deja registro de cada exportación.",
+      "context": [
+        {
+          "line": 74,
+          "text": "        writer = csv.writer(handle)",
+          "focus": false
+        },
+        {
+          "line": 75,
+          "text": "        for customer in customers:",
+          "focus": false
+        },
+        {
+          "line": 76,
+          "text": "            writer.writerow([customer.email, customer.rut])",
+          "focus": true
+        },
+        {
+          "line": 77,
+          "text": "",
+          "focus": false
+        },
+        {
+          "line": 78,
+          "text": "",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0011",
+      "control_id": "CORE-CHECK-010",
+      "policy_id": "v2.third_party_pii",
+      "severity": "HIGH",
+      "outcome": "confirmed_violation",
+      "file": "backend/app.py",
+      "line": 80,
+      "message": "Datos personales enviados a un tercero mediante una llamada HTTP; revisa el encargo, la base de licitud y la transferencia.",
+      "evidence": "requests.post(\"https://crm.example.com/api/contacts\", json={\"email\": user.email, \"phone\": user.phone}, timeout=10)",
+      "remediation": "Documenta el encargo o cesión (Art. 15° bis), minimiza los campos enviados y verifica si hay transferencia internacional (Art. 27°).",
+      "context": [
+        {
+          "line": 78,
+          "text": "",
+          "focus": false
+        },
+        {
+          "line": 79,
+          "text": "def sync_contact_to_crm(user):",
+          "focus": false
+        },
+        {
+          "line": 80,
+          "text": "    requests.post(\"https://crm.example.com/api/contacts\", json={\"email\": user.email, \"phone\": user.phone}, timeout=10)",
+          "focus": true
+        }
+      ]
+    },
+    {
+      "id": "FND-0012",
+      "control_id": "CORE-CHECK-013",
+      "policy_id": "v2.billing_retention",
+      "severity": "HIGH",
+      "outcome": "potential_risk",
+      "file": "db/migrations/003_cleanup.sql",
+      "line": 2,
+      "message": "Posible borrado físico de registros de 'invoices' sin guarda de retención verificable (plazo configurado: 2190 días).",
+      "evidence": "DELETE FROM invoices WHERE created_at < NOW() - INTERVAL '90 days';",
+      "remediation": "Compara el corte de borrado con el plazo de retención de facturación (6 años) en lugar de una ventana corta de limpieza.",
+      "context": [
+        {
+          "line": 1,
+          "text": "-- Limpieza de facturación (ejemplo deliberadamente riesgoso).",
+          "focus": false
+        },
+        {
+          "line": 2,
+          "text": "DELETE FROM invoices WHERE created_at < NOW() - INTERVAL '90 days';",
+          "focus": true
+        }
+      ]
+    },
+    {
+      "id": "FND-0013",
+      "control_id": "CORE-CHECK-003",
+      "policy_id": "v2.admin_exposure",
+      "severity": "HIGH",
+      "outcome": "confirmed_violation",
+      "file": "ruby/app/controllers/admin/users_controller.rb",
+      "line": 5,
+      "message": "Respuesta de una ruta de administración expone datos personales sin enmascarar.",
+      "evidence": "render json: @users.map { |u| { email: u.email, rut: u.rut } }",
+      "remediation": "Devuelve solo los campos necesarios y enmascara RUT, email y teléfono en respuestas de administración.",
+      "context": [
+        {
+          "line": 3,
+          "text": "  def index",
+          "focus": false
+        },
+        {
+          "line": 4,
+          "text": "    @users = User.all",
+          "focus": false
+        },
+        {
+          "line": 5,
+          "text": "    render json: @users.map { |u| { email: u.email, rut: u.rut } }",
+          "focus": true
+        },
+        {
+          "line": 6,
+          "text": "  end",
+          "focus": false
+        },
+        {
+          "line": 7,
+          "text": "end",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0014",
+      "control_id": "CORE-CHECK-002",
+      "policy_id": "v2.log_pii",
+      "severity": "CRITICAL",
+      "outcome": "confirmed_violation",
+      "file": "ruby/app/services/audit_logger.rb",
+      "line": 4,
+      "message": "Dato personal identificable enviado a un log, consola o salida de depuración.",
+      "evidence": "Rails.logger.info \"login rut=#{user.rut} email=#{user.email}\"",
+      "remediation": "Quita el dato del log o enmascáralo, hashealo o pseudonimízalo antes de registrar.",
+      "context": [
+        {
+          "line": 2,
+          "text": "class AuditLogger",
+          "focus": false
+        },
+        {
+          "line": 3,
+          "text": "  def self.login(user)",
+          "focus": false
+        },
+        {
+          "line": 4,
+          "text": "    Rails.logger.info \"login rut=#{user.rut} email=#{user.email}\"",
+          "focus": true
+        },
+        {
+          "line": 5,
+          "text": "  end",
+          "focus": false
+        },
+        {
+          "line": 6,
+          "text": "",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0015",
+      "control_id": "CORE-CHECK-002",
+      "policy_id": "v2.log_pii",
+      "severity": "CRITICAL",
+      "outcome": "confirmed_violation",
+      "file": "web/src/api.js",
+      "line": 10,
+      "message": "Dato personal identificable enviado a un log, consola o salida de depuración.",
+      "evidence": "console.log(\"perfil\", correo);",
+      "remediation": "Quita el dato del log o enmascáralo, hashealo o pseudonimízalo antes de registrar.",
+      "context": [
+        {
+          "line": 8,
+          "text": "export async function getProfile(req, res) {",
+          "focus": false
+        },
+        {
+          "line": 9,
+          "text": "  const correo = req.user.email;",
+          "focus": false
+        },
+        {
+          "line": 10,
+          "text": "  console.log(\"perfil\", correo);",
+          "focus": true
+        },
+        {
+          "line": 11,
+          "text": "  return res.json({ email: req.user.email, phone: req.user.phone });",
+          "focus": false
+        },
+        {
+          "line": 12,
+          "text": "}",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0016",
+      "control_id": "CORE-CHECK-003",
+      "policy_id": "v2.admin_exposure",
+      "severity": "HIGH",
+      "outcome": "confirmed_violation",
+      "file": "web/src/api.js",
+      "line": 16,
+      "message": "Respuesta de una ruta de administración expone datos personales sin enmascarar.",
+      "evidence": "return res.json({ users: users.map((u) => ({ email: u.email, phone: u.phone })) });",
+      "remediation": "Devuelve solo los campos necesarios y enmascara RUT, email y teléfono en respuestas de administración.",
+      "context": [
+        {
+          "line": 14,
+          "text": "export async function adminListUsers(req, res) {",
+          "focus": false
+        },
+        {
+          "line": 15,
+          "text": "  const users = await db.user.findMany();",
+          "focus": false
+        },
+        {
+          "line": 16,
+          "text": "  return res.json({ users: users.map((u) => ({ email: u.email, phone: u.phone })) });",
+          "focus": true
+        },
+        {
+          "line": 17,
+          "text": "}",
+          "focus": false
+        },
+        {
+          "line": 18,
+          "text": "",
+          "focus": false
+        }
+      ]
+    },
+    {
+      "id": "FND-0017",
+      "control_id": "CORE-CHECK-002",
+      "policy_id": "v2.reset_token",
+      "severity": "CRITICAL",
+      "outcome": "confirmed_violation",
+      "file": "web/src/api.js",
+      "line": 21,
+      "message": "Token de restablecimiento de contraseña expuesto al cliente.",
+      "evidence": "return redirect(`/reset?token=${resetToken}`);",
+      "remediation": "Envía el token por el canal de recuperación; responde con un mensaje genérico y nunca lo incluyas en la respuesta o URL de redirección.",
+      "context": [
+        {
+          "line": 19,
+          "text": "export function resetPassword(user) {",
+          "focus": false
+        },
+        {
+          "line": 20,
+          "text": "  const resetToken = crypto.randomUUID();",
+          "focus": false
+        },
+        {
+          "line": 21,
+          "text": "  return redirect(`/reset?token=${resetToken}`);",
+          "focus": true
+        },
+        {
+          "line": 22,
+          "text": "}",
+          "focus": false
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "CORE-CHECK-001",
+      "title": "Privacidad desde el diseño, minimización y seudonimización o cifrado según el riesgo",
+      "severity": "CRITICAL",
+      "findings": 0,
+      "mode": "no_detector",
+      "validation_mode": "static_analysis",
+      "affected_files": 0,
+      "signals": 6
+    },
+    {
+      "id": "CORE-CHECK-002",
+      "title": "Deber de secreto y prevención de fugas en logs, consolas y cachés",
+      "severity": "CRITICAL",
+      "findings": 10,
+      "mode": "automatic",
+      "validation_mode": "static_analysis",
+      "affected_files": 3,
+      "signals": 0
+    },
+    {
+      "id": "CORE-CHECK-003",
+      "title": "Derechos del titular (acceso, rectificación, supresión, oposición, portabilidad y bloqueo) y control de acceso",
+      "severity": "HIGH",
+      "findings": 3,
+      "mode": "automatic",
+      "validation_mode": "integration_test",
+      "affected_files": 3,
+      "signals": 4
+    },
+    {
+      "id": "CORE-CHECK-004",
+      "title": "Decisiones automatizadas: derecho de oposición y garantías de intervención humana",
+      "severity": "HIGH",
+      "findings": 0,
+      "mode": "manual",
+      "validation_mode": "manual_assessment",
+      "affected_files": 0,
+      "signals": 0
+    },
+    {
+      "id": "CORE-CHECK-005",
+      "title": "Licitud del tratamiento y consentimiento",
+      "severity": "HIGH",
+      "findings": 0,
+      "mode": "indicator",
+      "validation_mode": "static_analysis",
+      "affected_files": 0,
+      "signals": 2
+    },
+    {
+      "id": "CORE-CHECK-006",
+      "title": "Atención de los derechos del titular: procedimiento y plazos",
+      "severity": "HIGH",
+      "findings": 1,
+      "mode": "automatic",
+      "validation_mode": "static_analysis",
+      "affected_files": 1,
+      "signals": 0
+    },
+    {
+      "id": "CORE-CHECK-007",
+      "title": "Deber de información y transparencia (política de tratamiento pública)",
+      "severity": "MEDIUM",
+      "findings": 0,
+      "mode": "indicator",
+      "validation_mode": "static_analysis",
+      "affected_files": 0,
+      "signals": 2
+    },
+    {
+      "id": "CORE-CHECK-008",
+      "title": "Registro y comunicación de vulneraciones de seguridad",
+      "severity": "HIGH",
+      "findings": 0,
+      "mode": "documentary",
+      "validation_mode": "document_review",
+      "affected_files": 0,
+      "signals": 0
+    },
+    {
+      "id": "CORE-CHECK-009",
+      "title": "Evaluación de impacto en protección de datos",
+      "severity": "HIGH",
+      "findings": 0,
+      "mode": "documentary",
+      "validation_mode": "document_review",
+      "affected_files": 0,
+      "signals": 0
+    },
+    {
+      "id": "CORE-CHECK-010",
+      "title": "Encargados del tratamiento y cesión de datos",
+      "severity": "HIGH",
+      "findings": 1,
+      "mode": "automatic",
+      "validation_mode": "static_analysis",
+      "affected_files": 1,
+      "signals": 0
+    },
+    {
+      "id": "CORE-CHECK-011",
+      "title": "Transferencias internacionales de datos",
+      "severity": "HIGH",
+      "findings": 0,
+      "mode": "indicator",
+      "validation_mode": "static_analysis",
+      "affected_files": 0,
+      "signals": 0
+    },
+    {
+      "id": "CORE-CHECK-012",
+      "title": "Datos personales de niños, niñas y adolescentes",
+      "severity": "HIGH",
+      "findings": 0,
+      "mode": "indicator",
+      "validation_mode": "static_analysis",
+      "affected_files": 0,
+      "signals": 2
+    },
+    {
+      "id": "CORE-CHECK-013",
+      "title": "Conservación, supresión y limitación de la finalidad",
+      "severity": "MEDIUM",
+      "findings": 2,
+      "mode": "automatic",
+      "validation_mode": "static_analysis",
+      "affected_files": 2,
+      "signals": 0
+    }
+  ],
+  "generated_at": 1798549839,
+  "duration_ms": 657,
+  "bytes_scanned": 5626,
+  "files_skipped": 0,
+  "signals": [
+    {
+      "control_id": "CORE-CHECK-001",
+      "indicator": "rut",
+      "file": "backend/app.py",
+      "line": 37,
+      "evidence": "rut = user.rut"
+    },
+    {
+      "control_id": "CORE-CHECK-001",
+      "indicator": "rut",
+      "file": "backend/app.py",
+      "line": 38,
+      "evidence": "return {\"nombre\": user.full_name, \"rut\": rut, \"email\": user.email}"
+    },
+    {
+      "control_id": "CORE-CHECK-001",
+      "indicator": "rut",
+      "file": "ruby/app/controllers/admin/users_controller.rb",
+      "line": 5,
+      "evidence": "render json: @users.map { |u| { email: u.email, rut: u.rut } }"
+    },
+    {
+      "control_id": "CORE-CHECK-001",
+      "indicator": "rut",
+      "file": "ruby/app/services/audit_logger.rb",
+      "line": 4,
+      "evidence": "Rails.logger.info \"login rut=#{user.rut} email=#{user.email}\""
+    },
+    {
+      "control_id": "CORE-CHECK-001",
+      "indicator": "rut",
+      "file": "web/src/utils/users.js",
+      "line": 12,
+      "evidence": "export function redactRut(rut) {"
+    },
+    {
+      "control_id": "CORE-CHECK-001",
+      "indicator": "rut",
+      "file": "web/src/utils/users.js",
+      "line": 13,
+      "evidence": "return `****${String(rut).slice(-3)}`;"
+    },
+    {
+      "control_id": "CORE-CHECK-003",
+      "indicator": "permission",
+      "file": "web/src/utils/users.js",
+      "line": 8,
+      "evidence": "export function canView(role, permission) {"
+    },
+    {
+      "control_id": "CORE-CHECK-003",
+      "indicator": "permission",
+      "file": "web/src/utils/users.js",
+      "line": 9,
+      "evidence": "return roles.includes(role) && Boolean(permission);"
+    },
+    {
+      "control_id": "CORE-CHECK-003",
+      "indicator": "role",
+      "file": "web/src/utils/users.js",
+      "line": 1,
+      "evidence": "const roles = [\"admin\", \"support\", \"customer\"];"
+    },
+    {
+      "control_id": "CORE-CHECK-003",
+      "indicator": "role",
+      "file": "web/src/utils/users.js",
+      "line": 8,
+      "evidence": "export function canView(role, permission) {"
+    },
+    {
+      "control_id": "CORE-CHECK-005",
+      "indicator": "consent",
+      "file": "web/src/components/ConsentForm.vue",
+      "line": 4,
+      "evidence": "const consent = ref(false);"
+    },
+    {
+      "control_id": "CORE-CHECK-005",
+      "indicator": "consent",
+      "file": "web/src/components/ConsentForm.vue",
+      "line": 10,
+      "evidence": "consent: consent.value,"
+    },
+    {
+      "control_id": "CORE-CHECK-007",
+      "indicator": "policy_version",
+      "file": "web/src/components/ConsentForm.vue",
+      "line": 12,
+      "evidence": "policy_version: policyVersion,"
+    },
+    {
+      "control_id": "CORE-CHECK-007",
+      "indicator": "privacy_policy",
+      "file": "web/src/components/ConsentForm.vue",
+      "line": 11,
+      "evidence": "privacy_policy: privacyPolicy,"
+    },
+    {
+      "control_id": "CORE-CHECK-012",
+      "indicator": "birth_date",
+      "file": "web/src/components/AgeGate.vue",
+      "line": 14,
+      "evidence": "requestParentalConsent({ guardian: guardianEmail.value, birth_date: birthDate.value });"
+    },
+    {
+      "control_id": "CORE-CHECK-012",
+      "indicator": "guardian",
+      "file": "web/src/components/AgeGate.vue",
+      "line": 14,
+      "evidence": "requestParentalConsent({ guardian: guardianEmail.value, birth_date: birthDate.value });"
+    }
+  ],
+  "languages": [
+    {
+      "language": "JavaScript",
+      "files": 4
+    },
+    {
+      "language": "Python",
+      "files": 4
+    },
+    {
+      "language": "Ruby",
+      "files": 2
+    },
+    {
+      "language": "SQL",
+      "files": 1
+    }
+  ]
+}

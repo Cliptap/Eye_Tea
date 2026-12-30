@@ -1,0 +1,36 @@
+[package]
+name = "harness-native"
+version = "0.14.0"
+edition = "2021"
+description = "Suite nativa de analisis web, whitebox, secretos y SCA para Compliance Harness Desktop"
+
+[lib]
+name = "harness_native"
+path = "src/lib.rs"
+
+[[bin]]
+name = "native-scan"
+path = "src/bin/native-scan.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+walkdir = "2"
+url = "2"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "gzip"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+x509-parser = "0.18"
+git2 = { version = "0.20", default-features = false }
+tree-sitter = "0.25"
+tree-sitter-ruby = "0.23"
+tree-sitter-javascript = "0.25"
+tree-sitter-typescript = "0.23"
+tree-sitter-python = "0.25"
+tree-sitter-php = "0.26"
+tree-sitter-java = "0.23"
+tree-sitter-c-sharp = "0.25"
+tree-sitter-go = "0.25"
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,980 @@
+{
+  "packId": "cl-ley-21719",
+  "version": "2.0.0",
+  "jurisdiction": "Chile",
+  "enforcementDate": "2026-12-01",
+  "sanctions": {
+    "terminology": "Infracciones leves, graves y gravísimas (legal terms).",
+    "leve": "Amonestación escrita o multa de hasta 5.000 UTM",
+    "grave": "Multa de hasta 10.000 UTM",
+    "gravisima": "Multa de hasta 20.000 UTM (Art. 35 let. c)); hasta el 2% (grave) o 4% (gravísima) de los ingresos anuales solo para empresas que no son de menor tamaño y reinciden (Art. 35 inciso final, Art. 36)",
+    "note": "Amounts and the conditional 2%/4% cap self-validated against Ley 19.628 Arts. 34-36 as reformed by Ley 21.719 (BCN, 2026-10-28).",
+    "legalReview": "validated"
+  },
+  "validationMethod": "Self-validation against primary legal texts (BCN LeyChile, Diario Oficial) by the harness authors; not legal advice.",
+  "legalReview": "validated",
+  "classificationNote": "Fork de escritorio: solo controles CORE de la Ley 21.719. Se excluyeron los plugins sectoriales de salud y e-commerce.",
+  "laws": [
+    {
+      "id": "DL825",
+      "name": "Decreto Ley 825 (Ley sobre Impuesto a las Ventas y Servicios)",
+      "short": "DL 825",
+      "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=6369",
+      "sourceType": "statute"
+    },
+    {
+      "id": "DL830",
+      "name": "Decreto Ley 830 (Código Tributario)",
+      "short": "Código Tributario",
+      "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=6374",
+      "sourceType": "statute"
+    },
+    {
+      "id": "L19496",
+      "name": "Ley 19.496 (protección de los derechos de los consumidores)",
+      "short": "Ley 19.496",
+      "url": "https://www.bcn.cl/leychile/Navegar?idNorma=61438&idParte=9478681",
+      "sourceType": "statute"
+    },
+    {
+      "id": "L19628",
+      "name": "Ley 19.628 (reformada por Ley 21.719)",
+      "short": "Ley 21.719",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+      "sourceType": "statute"
+    },
+    {
+      "id": "L20584",
+      "name": "Ley 20.584 (derechos y deberes del paciente)",
+      "short": "Ley 20.584",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1039348",
+      "sourceType": "statute"
+    },
+    {
+      "id": "L21668",
+      "name": "Ley 21.668 (interoperabilidad de fichas clínicas)",
+      "short": "Ley 21.668",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1203827",
+      "sourceType": "statute"
+    },
+    {
+      "id": "TBK_AFILIACION",
+      "name": "Contrato de afiliación de establecimientos comerciales Transbank",
+      "short": "Contrato Transbank",
+      "url": "https://ayuda.transbank.cl/documents/433363/0/CONTRATO+AFILIACION+TBK+ENERO.21+vf.pdf/9bf12d1c-158d-2924-4a29-32517471b116?t=1646167687259",
+      "sourceType": "contract"
+    }
+  ],
+  "controls": [
+    {
+      "id": "CORE-CHECK-001",
+      "title": "Privacidad desde el diseño, minimización y seudonimización o cifrado según el riesgo",
+      "description": "El responsable debe aplicar medidas técnicas y organizativas adecuadas desde el diseño y, por defecto, tratar solo los datos personales estrictamente necesarios (Art. 14° quáter). Las medidas de seguridad deben ser adecuadas al riesgo y, en su caso, incluir la seudonimización y el cifrado (Art. 14° quinquies inc. 2° let. a)). Enmascarar o seudonimizar identificadores directos (RUT/RUN), cifrar campos sensibles y no tratar parámetros superfluos concretan ese deber según el riesgo.",
+      "severity": "CRITICAL",
+      "requirementType": "risk_based_measure",
+      "validationMode": "static_analysis",
+      "mode": "no_detector",
+      "detectionType": "indicator",
+      "implemented": false,
+      "indicators": [
+        "mask",
+        "redact",
+        "hash",
+        "encrypt",
+        "identifier",
+        "rut"
+      ],
+      "gapReason": "Only the legacy stateless auditor heuristic masks identifiers; not a PolicyEngine detector and not counted in the score.",
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 14° quáter",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 14° quáter",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 14° quinquies inc. 2° let. a)",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 14° quinquies inc. 2° let. a)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "apply:mask",
+        "apply:redact",
+        "apply:hash",
+        "apply:encrypt",
+        "apply:identifier",
+        "apply:rut"
+      ],
+      "evidenceKind": "code_indicator_present",
+      "evidenceNote": "Indicators found in the changed code.",
+      "applicabilityWhen": "Code stores or processes direct identifiers or sensitive fields.",
+      "validationNote": "Art. 14 quáter requires measures from the design stage and, by default, only strictly necessary data; Art. 14 quinquies inc. 2 let. a) lists pseudonymisation and encryption as measures that apply 'en su caso' within security adequate to the risk. The control claims masking, pseudonymisation and encryption as risk-based measures, not as fixed mandates.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-002",
+      "title": "Deber de secreto y prevención de fugas en logs, consolas y cachés",
+      "description": "El responsable está obligado a mantener secreto o confidencialidad acerca de los datos personales (Art. 14° bis); vulnerarlo es infracción grave (Art. 34° ter let. i)) y gravísima cuando se trata de datos sensibles (Art. 34° quáter let. d)). Emitir datos personales identificables hacia logs de depuración (logging, print, sys.stdout, console.log) o cachés sin cifrar los expone; evitarlo es una medida según el riesgo, no una prohibición legal de registrar eventos.",
+      "severity": "CRITICAL",
+      "requirementType": "risk_based_measure",
+      "validationMode": "static_analysis",
+      "mode": "automatic",
+      "detectionType": "pattern",
+      "implemented": true,
+      "indicators": [],
+      "gapReason": null,
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 14° bis",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 14° bis",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 34° ter let. i), Art. 34° quáter let. d)",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 34° ter let. i), Art. 34° quáter let. d)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "review:CONFIDENTIALITY_LEAK_PREVENTION"
+      ],
+      "evidenceKind": "pattern_absent",
+      "evidenceNote": "Prohibited patterns absent from the changed code.",
+      "applicabilityWhen": "Code emits personal data to logs, consoles or caches.",
+      "validationNote": "Art. 14 bis imposes secrecy on personal data; Art. 34 ter let. i) and Art. 34 quáter let. d) classify its breach as serious, or very serious for sensitive data. Avoiding personal data in debug sinks implements that duty; the control is labelled risk_based_measure because no text bans logging as such.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-003",
+      "title": "Derechos del titular (acceso, rectificación, supresión, oposición, portabilidad y bloqueo) y control de acceso",
+      "description": "El titular tiene derecho de acceso, rectificación, supresión, oposición, portabilidad y bloqueo de sus datos personales (Art. 4°), y el responsable debe implementar mecanismos y herramientas tecnológicas que permitan ejercerlos en forma expedita, ágil y eficaz (Art. 10°) dentro de los plazos del Art. 11°. Exigir autenticación y autorización antes de acceder a datos personales es una medida según el riesgo coherente con la protección desde el diseño y por defecto (Art. 14° quáter); RBAC, ABAC o JWT son decisiones del proyecto.",
+      "severity": "HIGH",
+      "requirementType": "legal_obligation",
+      "validationMode": "integration_test",
+      "mode": "automatic",
+      "detectionType": "indicator",
+      "implemented": false,
+      "indicators": [
+        "current_user",
+        "rbac",
+        "role",
+        "scopes",
+        "security",
+        "permission"
+      ],
+      "gapReason": "Only access-control indicators (current_user/rbac); T16 covers data-subject rights, not authentication.",
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Arts. 4° al 11°",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Arts. 4° al 11° (derechos del titular, incluido bloqueo y procedimiento)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 14° quáter",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 14° quáter",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "apply:current_user",
+        "apply:rbac",
+        "apply:role",
+        "apply:scopes",
+        "apply:security",
+        "apply:permission"
+      ],
+      "evidenceKind": "code_indicator_present",
+      "evidenceNote": "Indicators found in the changed code.",
+      "applicabilityWhen": "The system handles data subject requests (access, rectification, erasure, opposition, portability, blocking).",
+      "validationNote": "Art. 4 lists access, rectification, erasure, opposition, portability and blocking; Art. 10 requires means to exercise them expeditiously and Art. 11 sets the deadlines. Art. 14 quáter supports access restrictions by design and by default. RBAC, ABAC or JWT are presented as project choices.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-004",
+      "title": "Decisiones automatizadas: derecho de oposición y garantías de intervención humana",
+      "description": "El titular tiene derecho a oponerse y a no ser objeto de decisiones basadas en el tratamiento automatizado de sus datos personales, incluida la elaboración de perfiles, que produzcan efectos jurídicos en él o le afecten significativamente (Art. 8° bis), salvo las excepciones legales (contrato, consentimiento expreso o ley). En todos los casos el responsable debe asegurar el derecho a obtener una explicación, a la intervención humana, a expresar su punto de vista y a solicitar la revisión de la decisión. No todo flujo algorítmico es una decisión con esos efectos; los que lo son deben ofrecer esas garantías.",
+      "severity": "HIGH",
+      "requirementType": "legal_obligation",
+      "validationMode": "manual_assessment",
+      "mode": "manual",
+      "detectionType": "indicator",
+      "implemented": false,
+      "indicators": [
+        "human_review",
+        "physician_review",
+        "pending_review",
+        "automated_gate"
+      ],
+      "gapReason": "Human-in-the-loop review is documentary; the legacy auditor has a heuristic only.",
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 8° bis",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 8° bis",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "apply:human_review",
+        "apply:physician_review",
+        "apply:pending_review",
+        "apply:automated_gate"
+      ],
+      "evidenceKind": "code_indicator_present",
+      "evidenceNote": "Indicators found in the changed code.",
+      "applicabilityWhen": "Automated decisions or profiling with legal or significant effects.",
+      "validationNote": "Art. 8 bis grants the right to object to automated decisions with legal or significant effects, with exceptions, and always requires explanation, human intervention, the data subject's point of view and review. The control claims those safeguards only for decisions with such effects, not for every algorithm.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-005",
+      "title": "Licitud del tratamiento y consentimiento",
+      "description": "Todo tratamiento requiere una fuente de licitud: el consentimiento del titular (Art. 12°) u otra base del Art. 13° (por ejemplo, una obligación legal, la celebración o ejecución de un contrato con el titular o el interés legítimo del responsable que no afecte los derechos y libertades del titular), y el responsable deberá acreditar la licitud del tratamiento. El consentimiento debe ser libre, informado y específico en cuanto a su finalidad, previo e inequívoco, otorgado mediante una declaración o una clara acción afirmativa (Art. 12°; Art. 2° let. p)). El titular puede revocarlo en cualquier momento utilizando medios similares o equivalentes a los empleados para su otorgamiento, y corresponde al responsable probar que contó con él. Se presume que el consentimiento no ha sido libremente otorgado cuando se recaba en el marco de un contrato o servicio en que no es necesario efectuar esa recolección.",
+      "severity": "HIGH",
+      "requirementType": "legal_obligation",
+      "validationMode": "static_analysis",
+      "mode": "indicator",
+      "detectionType": "indicator",
+      "implemented": true,
+      "indicators": [
+        "consent",
+        "lawful_basis",
+        "consent_record",
+        "withdrawn_at"
+      ],
+      "gapReason": null,
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 12°",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 12°",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 13°",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 13°",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 2° let. p)",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 2° let. p)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "document:lawful_basis_per_purpose",
+        "record:consent_with_purpose_and_version",
+        "provide:withdrawal_path_equivalent_to_grant",
+        "avoid:bundled_consent"
+      ],
+      "evidenceKind": "document_present",
+      "evidenceNote": "Register of the lawful basis per purpose and consent records (timestamp, purpose, version, withdrawal).",
+      "applicabilityWhen": "The system processes personal data for any purpose; consent-based purposes need consent records.",
+      "validationNote": "Art. 12 states the consent requirements, revocation by similar or equivalent means, the controller's burden of proof and the bundling presumption; Art. 13 lists the other lawful bases and requires the controller to prove lawfulness; Art. 2 let. p) defines consent as a free, specific, unequivocal and informed declaration or clear affirmative action. The control claims only these requirements.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-006",
+      "title": "Atención de los derechos del titular: procedimiento y plazos",
+      "description": "El responsable debe atender las solicitudes de acceso, rectificación, supresión, oposición, portabilidad y bloqueo (Art. 4°) mediante mecanismos expeditos, ágiles y eficaces; la rectificación, la supresión y la oposición son siempre gratuitas (Art. 10°). Debe pronunciarse a más tardar dentro de los treinta días corridos siguientes a la fecha de ingreso de la solicitud, plazo que podrá ser prorrogado por una sola vez hasta por treinta días corridos (Art. 11°). La solicitud de bloqueo temporal (Art. 8° ter) se responde dentro de los dos días hábiles siguientes a su recepción y, mientras no se resuelva, el responsable no podrá tratar los datos que forman parte del requerimiento. El responsable debe conservar prueba de la respuesta.",
+      "severity": "HIGH",
+      "requirementType": "legal_obligation",
+      "validationMode": "static_analysis",
+      "mode": "automatic",
+      "detectionType": "indicator",
+      "implemented": true,
+      "indicators": [
+        "access",
+        "rectification",
+        "erasure",
+        "opposition",
+        "portability",
+        "block"
+      ],
+      "gapReason": null,
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Arts. 4° al 11°",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Arts. 4° al 11° (derechos del titular, medios de ejercicio y plazos de respuesta)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "document:rights_request_procedure",
+        "track:request_deadlines",
+        "record:reply_date_and_content"
+      ],
+      "evidenceKind": "procedure_documented",
+      "evidenceNote": "Documented procedure with request intake date, deadline tracking (30 + 30 calendar days; 2 business days for blocking) and proof of each reply.",
+      "applicabilityWhen": "The system holds personal data of data subjects who can exercise their rights.",
+      "validationNote": "Art. 4 lists the rights, Art. 8 ter the blocking right, Art. 10 the means and gratuity, and Art. 11 the 30 calendar days extendable once by 30, the 2 business days for blocking, the processing freeze while blocking is pending and the proof of reply. The control restates these rules without adding deadlines.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-007",
+      "title": "Deber de información y transparencia (política de tratamiento pública)",
+      "description": "El responsable debe facilitar y mantener permanentemente a disposición del público, en su sitio web o en otro medio de información equivalente, al menos: la política de tratamiento con su fecha y versión; su identidad; el canal de contacto para ejercer derechos; las categorías de datos, los destinatarios, las finalidades y la base de legitimidad del tratamiento; la política y las medidas de seguridad; los derechos del titular y el derecho a reclamar ante la Agencia; las transferencias internacionales; el periodo de conservación; la fuente de los datos; el derecho a retirar el consentimiento; y la existencia de decisiones automatizadas, incluida la elaboración de perfiles, con información significativa sobre la lógica aplicada (Art. 14° ter). Las políticas y prácticas deben estar accesibles de manera precisa, clara, inequívoca y gratuita (Art. 3° let. g)).",
+      "severity": "MEDIUM",
+      "requirementType": "legal_obligation",
+      "validationMode": "static_analysis",
+      "mode": "indicator",
+      "detectionType": "indicator",
+      "implemented": true,
+      "indicators": [
+        "privacy_policy",
+        "policy_version",
+        "contact_channel",
+        "notice"
+      ],
+      "gapReason": null,
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 14° ter",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 14° ter",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 3° let. g)",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 3° let. g)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "publish:privacy_policy_with_version",
+        "expose:rights_contact_channel"
+      ],
+      "evidenceKind": "document_present",
+      "evidenceNote": "Published privacy policy with date and version covering the items of Art. 14 ter let. a) to l).",
+      "applicabilityWhen": "The system collects personal data from the public (web or app).",
+      "validationNote": "Art. 14 ter lists the minimum information items a) to l) that must be permanently available to the public and Art. 3 let. g) requires precise, clear, unequivocal and free access. The control lists only those items.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-008",
+      "title": "Registro y comunicación de vulneraciones de seguridad",
+      "description": "El responsable debe reportar a la Agencia, por los medios más expeditos posibles y sin dilaciones indebidas, las vulneraciones de seguridad que causen la destrucción, filtración, pérdida o alteración accidental o ilícita de los datos, o el acceso no autorizado, cuando exista un riesgo razonable para los derechos y libertades de los titulares (Art. 14° sexies). Debe registrar estas comunicaciones, describiendo la naturaleza de las vulneraciones, sus efectos, las categorías de datos, el número aproximado de titulares afectados y las medidas adoptadas. Cuando la vulneración afecte datos personales sensibles, datos de niños y niñas menores de catorce años o datos relativos a obligaciones de carácter económico, financiero, bancario o comercial, también debe comunicarse a los titulares. La ley no fija un plazo en horas. Omitir en forma deliberada la comunicación de las vulneraciones es infracción gravísima (Art. 34° quáter let. f)).",
+      "severity": "HIGH",
+      "requirementType": "legal_obligation",
+      "validationMode": "document_review",
+      "mode": "documentary",
+      "detectionType": "manual",
+      "implemented": false,
+      "indicators": [],
+      "gapReason": "Incident register and breach notification are documentary evidence only.",
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 14° sexies",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 14° sexies",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 34° quáter let. f)",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 34° quáter let. f)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "record:security_incident_register",
+        "document:breach_notification_procedure"
+      ],
+      "evidenceKind": "procedure_documented",
+      "evidenceNote": "Incident register (nature, effects, data categories, approximate number of data subjects, measures) and a documented Agency and data-subject notification procedure.",
+      "applicabilityWhen": "The system stores or processes personal data.",
+      "validationNote": "Art. 14 sexies requires reporting 'sin dilaciones indebidas' with no fixed hour count, recording the communications with the listed content, and notifying data subjects for sensitive data, children under fourteen and economic, financial, banking or commercial data; Art. 34 quáter let. f) makes deliberate omission very serious. No foreign 72-hour rule is imported.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-009",
+      "title": "Evaluación de impacto en protección de datos",
+      "description": "Cuando un tratamiento pueda producir un alto riesgo para los derechos de los titulares, el responsable debe realizar una evaluación de impacto en protección de datos previo al inicio de las operaciones del tratamiento (Art. 15° ter). Siempre se requiere en casos de evaluación sistemática y exhaustiva de aspectos personales basada en tratamiento o decisiones automatizadas, como la elaboración de perfiles, que produzcan efectos jurídicos significativos; tratamiento masivo de datos o a gran escala; observación o monitoreo sistemático de una zona de acceso público; y tratamiento de datos sensibles en las hipótesis de excepción del consentimiento. Incumplir esta obligación es infracción gravísima (Art. 34° quáter let. k)).",
+      "severity": "HIGH",
+      "requirementType": "legal_obligation",
+      "validationMode": "document_review",
+      "mode": "documentary",
+      "detectionType": "manual",
+      "implemented": false,
+      "indicators": [],
+      "gapReason": "Impact assessment (EIPD) is documentary evidence only.",
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 15° ter",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 15° ter",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 34° quáter let. k)",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 34° quáter let. k)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "document:impact_assessment_before_processing"
+      ],
+      "evidenceKind": "document_present",
+      "evidenceNote": "Impact assessment dated before the processing started.",
+      "applicabilityWhen": "Processing that may produce a high risk, and always the four cases listed in Art. 15 ter.",
+      "validationNote": "Art. 15 ter requires the assessment before processing when high risk is likely and always for profiling with significant legal effects, large-scale processing, systematic monitoring of public areas and sensitive data under consent exceptions; Art. 34 quáter let. k) makes its breach very serious.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-010",
+      "title": "Encargados del tratamiento y cesión de datos",
+      "description": "El encargado trata los datos conforme al encargo y a las instrucciones que le imparta el responsable (Art. 15° bis). El contrato debe establecer el objeto del encargo, su duración, la finalidad del tratamiento, el tipo de datos personales tratados, las categorías de titulares y los derechos y obligaciones de las partes. El encargado no puede delegar el encargo salvo que conste una autorización específica y por escrito del responsable, debe cumplir los Arts. 14° bis y 14° quinquies y reportar al responsable las vulneraciones de seguridad; al terminar el servicio, los datos deben ser suprimidos o devueltos al responsable. La cesión de datos a otro responsable requiere consentimiento u otra base del Art. 15° y debe constar por escrito o por un medio electrónico idóneo, identificando a las partes, los datos y las finalidades.",
+      "severity": "HIGH",
+      "requirementType": "legal_obligation",
+      "validationMode": "static_analysis",
+      "mode": "automatic",
+      "detectionType": "indicator",
+      "implemented": true,
+      "indicators": [
+        "processor",
+        "dpa",
+        "subprocessor",
+        "third_party"
+      ],
+      "gapReason": null,
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 15° bis",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 15° bis",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 15°",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 15°",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "document:processor_contract_clauses",
+        "document:subprocessor_authorisation",
+        "record:data_cession"
+      ],
+      "evidenceKind": "document_present",
+      "evidenceNote": "Processor contracts with the Art. 15 bis clauses, written sub-processing authorisations and cession records.",
+      "applicabilityWhen": "A third party receives personal data from the controller (processor or assignee).",
+      "validationNote": "Art. 15 bis lists the contract content, the written authorisation for sub-processing, the duty to comply with Arts. 14 bis and 14 quinquies, breach reporting to the controller and deletion or return at the end; Art. 15 regulates cession with its lawful bases and written form. The control restates only these duties.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-011",
+      "title": "Transferencias internacionales de datos",
+      "description": "Una transferencia internacional es lícita cuando el país de destino ofrece un nivel adecuado de protección o cuando está amparada en cláusulas contractuales, normas corporativas vinculantes u otros instrumentos jurídicos, o en un modelo de cumplimiento certificado (Art. 27°). Sin adecuación ni garantías solo procede una transferencia específica y que no sea habitual bajo las excepciones legales, por ejemplo con el consentimiento expreso del titular o cuando es necesaria para celebrar o ejecutar un contrato con él. La Agencia publica el listado de países adecuados y modelos tipo de cláusulas contractuales, y corresponde al responsable acreditar que la transferencia se practicó conforme a la ley (Art. 28°). Las transferencias internacionales deben informarse al público (Art. 14° ter let. h)).",
+      "severity": "HIGH",
+      "requirementType": "legal_obligation",
+      "validationMode": "static_analysis",
+      "mode": "indicator",
+      "detectionType": "indicator",
+      "implemented": true,
+      "indicators": [
+        "transfer_basis",
+        "adequacy",
+        "international_transfer",
+        "region"
+      ],
+      "gapReason": null,
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 27°",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 27°",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 28°",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 28°",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 14° ter let. h)",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 14° ter let. h)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "document:transfer_register",
+        "document:transfer_safeguard"
+      ],
+      "evidenceKind": "document_present",
+      "evidenceNote": "Transfer register with destination country and the adequacy decision or contractual instrument relied on.",
+      "applicabilityWhen": "Personal data are sent to or hosted in another country (cloud, SaaS, payment or analytics providers).",
+      "validationNote": "Art. 27 states the adequacy and safeguard routes and the exceptions for specific, non-habitual transfers (e.g. express consent, contract); Art. 28 assigns the list of adequate countries and model clauses to the Agency and the burden of proof to the controller; Art. 14 ter let. h) requires public disclosure.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-012",
+      "title": "Datos personales de niños, niñas y adolescentes",
+      "description": "El tratamiento de datos de niños, niñas y adolescentes sólo puede realizarse atendiendo al interés superior de éstos y al respeto de su autonomía progresiva (Art. 16° quáter). Se consideran niños o niñas a los menores de catorce años, y adolescentes a los mayores de catorce y menores de dieciocho años. Los datos de niños y niñas requieren el consentimiento de sus padres o representantes legales; los adolescentes siguen las reglas generales, salvo que los datos personales sensibles de los adolescentes menores de dieciséis años sólo se podrán tratar con el consentimiento otorgado por sus padres o representantes legales.",
+      "severity": "HIGH",
+      "requirementType": "legal_obligation",
+      "validationMode": "static_analysis",
+      "mode": "indicator",
+      "detectionType": "indicator",
+      "implemented": true,
+      "indicators": [
+        "birth_date",
+        "age_gate",
+        "guardian",
+        "parental_consent"
+      ],
+      "gapReason": null,
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 16° quáter",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 16° quáter",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "gate:age_thresholds_14_and_16",
+        "record:parental_consent",
+        "document:best_interest_analysis"
+      ],
+      "evidenceKind": "procedure_documented",
+      "evidenceNote": "Age gating with thresholds 14 and 16, parental consent procedure and best-interest analysis.",
+      "applicabilityWhen": "The system may process data of persons under eighteen.",
+      "validationNote": "Art. 16 quáter sets the best interest and progressive autonomy principle, the thresholds (under fourteen, fourteen to seventeen), parental consent for children and for sensitive data of adolescents under sixteen. The parental-consent rule for children was taken from the source map summary; the other statements are verbatim.",
+      "legalReview": "validated"
+    },
+    {
+      "id": "CORE-CHECK-013",
+      "title": "Conservación, supresión y limitación de la finalidad",
+      "description": "Los datos deben recolectarse con fines específicos, explícitos y lícitos, y su tratamiento debe limitarse al cumplimiento de esos fines (Art. 3° let. b)). Pueden conservarse sólo por el período de tiempo que sea necesario para cumplir con los fines del tratamiento, luego de lo cual deben ser suprimidos o anonimizados, sin perjuicio de las excepciones que establezca la ley; un período mayor requiere autorización legal o consentimiento del titular (Art. 3° let. c)). Los datos obtenidos para la ejecución de medidas precontractuales deben suprimirse o anonimizarse (Art. 14° let. d)). La supresión no procede cuando el tratamiento es necesario para cumplir una obligación legal o ejecutar un contrato suscrito con el titular (Art. 7° inc. 2° N° ii).",
+      "severity": "MEDIUM",
+      "requirementType": "legal_obligation",
+      "validationMode": "static_analysis",
+      "mode": "automatic",
+      "detectionType": "indicator",
+      "implemented": true,
+      "indicators": [
+        "retention_days",
+        "ttl",
+        "purge",
+        "anonymise"
+      ],
+      "gapReason": null,
+      "legalSources": [
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 3° let. b)",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 3° let. b)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 3° let. c)",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 3° let. c)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 14° let. d)",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 14° let. d)",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        },
+        {
+          "law": "L19628",
+          "lawName": "Ley 21.719",
+          "article": "Art. 7° inc. 2° N° ii",
+          "citation": "Ley 19.628 reformada por Ley 21.719 Art. 7° inc. 2° N° ii",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272"
+        }
+      ],
+      "mitigations": [
+        "document:retention_schedule_per_purpose",
+        "implement:purge_or_anonymisation"
+      ],
+      "evidenceKind": "document_present",
+      "evidenceNote": "Retention schedule per purpose with its legal justification, and the purge or anonymisation routine.",
+      "applicabilityWhen": "The system stores personal data beyond a single transaction.",
+      "validationNote": "Art. 3 let. b) limits processing to explicit purposes, Art. 3 let. c) limits retention to the time needed and requires deletion or anonymisation, Art. 14 let. d) covers pre-contractual data and Art. 7 inc. 2 N° ii excludes erasure for legal obligations or contract performance. The control quotes these rules only.",
+      "legalReview": "validated"
+    }
+  ],
+  "policies": [
+    {
+      "id": "v2.log_pii",
+      "title": "Personal data written to logs",
+      "severity": "HIGH",
+      "packControl": "CORE-CHECK-002",
+      "policy": "sink_exposure",
+      "sinks": [
+        "log"
+      ],
+      "remediation": "Remove the field or use an approved masking, hashing or pseudonymisation function before logging.",
+      "implemented": true,
+      "dataCategories": [
+        "IDENTIFIER_RUT",
+        "PERSONAL_CONTACT",
+        "CREDENTIAL",
+        "SENSITIVE_HEALTH"
+      ],
+      "frameworks": [
+        {
+          "framework": "Ley 21.719",
+          "reference": "Art. 14 bis",
+          "title": null
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.8.12",
+          "title": "Data leakage prevention"
+        },
+        {
+          "framework": "CWE",
+          "reference": "CWE-532",
+          "title": null
+        }
+      ]
+    },
+    {
+      "id": "v2.admin_exposure",
+      "title": "Unmasked personal data in a response",
+      "severity": "HIGH",
+      "packControl": "CORE-CHECK-003",
+      "policy": "sink_exposure",
+      "sinks": [
+        "response"
+      ],
+      "remediation": "Return only the fields the endpoint needs and mask RUT, email and phone in admin responses.",
+      "implemented": true,
+      "dataCategories": [
+        "IDENTIFIER_RUT",
+        "PERSONAL_CONTACT"
+      ],
+      "frameworks": [
+        {
+          "framework": "Ley 21.719",
+          "reference": "Art. 14 bis",
+          "title": null
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.8.12",
+          "title": "Data leakage prevention"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.8.11",
+          "title": "Data masking"
+        },
+        {
+          "framework": "CWE",
+          "reference": "CWE-200",
+          "title": null
+        }
+      ]
+    },
+    {
+      "id": "v2.customer_hard_delete",
+      "title": "Customer hard delete inside retention",
+      "severity": "HIGH",
+      "packControl": "CORE-CHECK-006",
+      "policy": "retention_deletion",
+      "sinks": [],
+      "remediation": "Register the erasure request and retain the record until the retention period; do not hard-delete it.",
+      "implemented": true,
+      "dataCategories": [
+        "PERSONAL_CONTACT"
+      ],
+      "frameworks": [
+        {
+          "framework": "Ley 21.719",
+          "reference": "Art. 4 y Art. 10",
+          "title": null
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.8.10",
+          "title": "Information deletion"
+        },
+        {
+          "framework": "CWE",
+          "reference": "CWE-404",
+          "title": null
+        }
+      ]
+    },
+    {
+      "id": "v2.billing_retention",
+      "title": "Billing records deleted before retention",
+      "severity": "HIGH",
+      "packControl": "CORE-CHECK-013",
+      "policy": "retention_deletion",
+      "sinks": [],
+      "remediation": "Compare the delete cutoff with the billing retention period (six years) instead of a short cleanup window.",
+      "implemented": true,
+      "dataCategories": [
+        "PERSONAL_CONTACT"
+      ],
+      "frameworks": [
+        {
+          "framework": "Ley 21.719",
+          "reference": "Art. 3 c)",
+          "title": null
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.8.10",
+          "title": "Information deletion"
+        },
+        {
+          "framework": "CWE",
+          "reference": "CWE-404",
+          "title": null
+        }
+      ]
+    },
+    {
+      "id": "v2.reset_token",
+      "title": "Password-reset token returned to the client",
+      "severity": "CRITICAL",
+      "packControl": "CORE-CHECK-002",
+      "policy": "credential_exposure",
+      "sinks": [
+        "response",
+        "redirect",
+        "log"
+      ],
+      "remediation": "Send the token through the recovery channel; return a generic message and never put it in the response or redirect URL.",
+      "implemented": true,
+      "dataCategories": [
+        "CREDENTIAL"
+      ],
+      "frameworks": [
+        {
+          "framework": "Ley 21.719",
+          "reference": "Art. 14 bis",
+          "title": null
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.8.24",
+          "title": "Use of cryptography"
+        },
+        {
+          "framework": "CWE",
+          "reference": "CWE-522",
+          "title": null
+        }
+      ]
+    },
+    {
+      "id": "v2.api_key",
+      "title": "API key or secret returned to the client",
+      "severity": "CRITICAL",
+      "packControl": "CORE-CHECK-002",
+      "policy": "credential_exposure",
+      "sinks": [
+        "response",
+        "redirect",
+        "log"
+      ],
+      "remediation": "Never return secrets; expose only a configured/not-configured flag or a masked value.",
+      "implemented": true,
+      "dataCategories": [
+        "CREDENTIAL"
+      ],
+      "frameworks": [
+        {
+          "framework": "Ley 21.719",
+          "reference": "Art. 14 bis",
+          "title": null
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.8.24",
+          "title": "Use of cryptography"
+        },
+        {
+          "framework": "CWE",
+          "reference": "CWE-798",
+          "title": null
+        }
+      ]
+    },
+    {
+      "id": "v2.credential_response",
+      "title": "Credential exposed in a response",
+      "severity": "CRITICAL",
+      "packControl": "CORE-CHECK-002",
+      "policy": "sink_exposure",
+      "sinks": [
+        "response"
+      ],
+      "remediation": "Never return password hashes, tokens or secrets; project only the required fields.",
+      "implemented": true,
+      "dataCategories": [
+        "CREDENTIAL"
+      ],
+      "frameworks": [
+        {
+          "framework": "Ley 21.719",
+          "reference": "Art. 14 bis",
+          "title": null
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.8.12",
+          "title": "Data leakage prevention"
+        },
+        {
+          "framework": "CWE",
+          "reference": "CWE-200",
+          "title": null
+        }
+      ]
+    },
+    {
+      "id": "v2.cache_pii",
+      "title": "Personal data stored in cache",
+      "severity": "HIGH",
+      "packControl": "CORE-CHECK-002",
+      "policy": "sink_exposure",
+      "sinks": [
+        "cache"
+      ],
+      "remediation": "Avoid storing personal data in cache or encrypt it and apply a short TTL.",
+      "implemented": true,
+      "dataCategories": [
+        "IDENTIFIER_RUT",
+        "PERSONAL_CONTACT",
+        "CREDENTIAL",
+        "SENSITIVE_HEALTH"
+      ],
+      "frameworks": [
+        {
+          "framework": "Ley 21.719",
+          "reference": "Art. 14 bis",
+          "title": null
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.8.12",
+          "title": "Data leakage prevention"
+        },
+        {
+          "framework": "CWE",
+          "reference": "CWE-312",
+          "title": null
+        }
+      ]
+    },
+    {
+      "id": "v2.export_pii",
+      "title": "Personal data exported to files or CSV",
+      "severity": "HIGH",
+      "packControl": "CORE-CHECK-002",
+      "policy": "sink_exposure",
+      "sinks": [
+        "csv",
+        "file"
+      ],
+      "remediation": "Minimize exported fields, encrypt the file or restrict access and log the export.",
+      "implemented": true,
+      "dataCategories": [
+        "IDENTIFIER_RUT",
+        "PERSONAL_CONTACT",
+        "SENSITIVE_HEALTH"
+      ],
+      "frameworks": [
+        {
+          "framework": "Ley 21.719",
+          "reference": "Art. 14 bis",
+          "title": null
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.8.12",
+          "title": "Data leakage prevention"
+        },
+        {
+          "framework": "CWE",
+          "reference": "CWE-200",
+          "title": null
+        }
+      ]
+    },
+    {
+      "id": "v2.third_party_pii",
+      "title": "Personal data sent to a third party over HTTP",
+      "severity": "HIGH",
+      "packControl": "CORE-CHECK-010",
+      "policy": "sink_exposure",
+      "sinks": [
+        "http"
+      ],
+      "remediation": "Document the processor or transfer basis, minimize the fields sent and check international transfers.",
+      "implemented": true,
+      "dataCategories": [
+        "IDENTIFIER_RUT",
+        "PERSONAL_CONTACT",
+        "CREDENTIAL",
+        "SENSITIVE_HEALTH"
+      ],
+      "frameworks": [
+        {
+          "framework": "Ley 21.719",
+          "reference": "Art. 15 bis y Art. 27",
+          "title": null
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "reference": "A.5.19",
+          "title": "Information security in supplier relationships"
+        },
+        {
+          "framework": "CWE",
+          "reference": "CWE-200",
+          "title": null
+        }
+      ]
+    }
+  ]
+}
